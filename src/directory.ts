@@ -1,5 +1,6 @@
 const el = (id: string) => document.getElementById(id)!;
 const query = el("query") as HTMLInputElement;
+const region = document.querySelector<HTMLSelectElement>("#region");
 const order = el("order") as HTMLSelectElement;
 const geo = el("geo") as HTMLButtonElement;
 const filters = Array.from(
@@ -39,7 +40,9 @@ const cards = Array.from(
     };
   },
 );
+let currentOrder = "";
 function update() {
+  const selectedRegion = region?.value ?? "";
   const term = normalize(query.value.trim());
   let count = 0;
   const sorted = [...cards].sort((a, b) => {
@@ -57,21 +60,27 @@ function update() {
   for (const a of sorted) {
     a.node.hidden =
       !a.text.includes(term) ||
+      (selectedRegion !== "" && a.node.dataset.region !== selectedRegion) ||
       (favorites && a.heart.ariaPressed !== "true") ||
       filters.some((f, i) => f.ariaPressed === "true" && a.flags[i] !== "1");
     if (!a.node.hidden) count++;
-    el("grid").append(a.node);
   }
+  if (currentOrder !== order.value || order.value === "distance") {
+    el("grid").append(...sorted.map((a) => a.node));
+    currentOrder = order.value;
+  }
+  el("empty").hidden = count !== 0;
   el("heading").textContent = favorites ? "Preferiti" : "Aree sosta";
   el("count").textContent =
-    (count
-      ? count + (count === 1 ? " risultato" : " risultati")
-      : "Nessun risultato. Prova a cambiare i filtri o salva una sosta.") +
+    (count === 1 ? "1 area trovata" : count + " aree trovate") +
     (el("grid").dataset.pending === "yes"
       ? " · Accesso e servizi da verificare · Immagini illustrative"
       : "");
   el("reset").hidden =
-    !favorites && !term && !filters.some((f) => f.ariaPressed === "true");
+    !favorites &&
+    !term &&
+    !selectedRegion &&
+    !filters.some((f) => f.ariaPressed === "true");
 }
 filters.forEach((f, i) => {
   f.hidden = !cards.some((c) => c.flags[i] === "1");
@@ -88,12 +97,19 @@ filters.forEach(
     }),
 );
 query.oninput = update;
-el("reset").onclick = () => {
+region?.addEventListener("change", update);
+function resetFilters() {
+  if (region) region.value = "";
   favorites = false;
   history.replaceState(null, "", location.pathname);
   query.value = "";
   filters.forEach((f) => (f.ariaPressed = "false"));
   update();
+}
+el("reset").onclick = resetFilters;
+el("show-all").onclick = () => {
+  resetFilters();
+  el("heading").focus();
 };
 function locate() {
   const status = el("message");

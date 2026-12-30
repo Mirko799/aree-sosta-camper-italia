@@ -23,10 +23,10 @@ interface Props {
 const { region } = Astro.props;
 const list = areas.filter((a) => !region || a.regione === region);
 const filters = [
-  { name: "Aperte in inverno", Icon: Snowflake },
+  { name: "Aperta d'inverno", Icon: Snowflake },
   { name: "Elettricità", Icon: Zap },
   { name: "Carico/Scarico", Icon: Droplets },
-  { name: "Gratuita", Icon: Coins },
+  { name: "Gratuita / fascia gratuita", Icon: Coins },
   { name: "Campeggi", Icon: Tent },
   { name: "Parcheggi", Icon: CarFront },
   { name: "Aree camper", Icon: Caravan },
@@ -67,11 +67,11 @@ const pdf = "";
       <label class="flex items-center gap-3 bg-white px-5 rounded-xl shadow-md max-w-lg text-slate-500">
         <Search />
         <input
-          class="w-full py-4 text-slate-800"
+          class="min-w-0 w-full py-4 text-slate-800 placeholder:text-sm"
           id="query"
           type="search"
           aria-label="Cerca aree sosta"
-          placeholder="Cerca per nome, comune o regione…"
+          placeholder="Cerca per località, nome o regione..."
         />
       </label>
       <button id="geo" class="cta mt-4">
@@ -91,19 +91,33 @@ const pdf = "";
         <SlidersHorizontal size={20} />
         Filtri rapidi
       </b>
+      {!region && (
+        <select
+          id="region"
+          aria-label="Regione"
+          class="pill min-h-11 max-w-full max-sm:w-full"
+        >
+          <option value="">Tutte le regioni</option>
+          {regions.map((r) => (
+            <option value={r}>{r}</option>
+          ))}
+        </select>
+      )}
       {filters.map(({ name, Icon }) => (
-        <button class="pill" data-filter aria-pressed="false">
+        <button class="pill min-h-11" data-filter aria-pressed="false">
           <Icon />
           {name}
         </button>
       ))}
-      <button id="reset" class="underline text-sm" hidden>
+      <button id="reset" class="underline min-h-11 text-sm" hidden>
         Azzera filtri
       </button>
     </div>
     <section id="aree">
       <div class="flex items-center justify-between my-6 gap-2">
-        <h2 id="heading">Aree sosta</h2>
+        <h2 id="heading" tabindex="-1">
+          Aree sosta
+        </h2>
         <label class="flex items-center gap-2 text-sm font-bold">
           <ArrowUpDown size={16} />
           <select aria-label="Ordina per" id="order">
@@ -117,6 +131,15 @@ const pdf = "";
         </label>
       </div>
       <p id="count" aria-live="polite" class="mb-4 text-sm text-slate-600"></p>
+      <div id="empty" class="box text-center" hidden>
+        <Search class="mx-auto mb-3" />
+        <h3>Nessuna area corrisponde ai filtri selezionati</h3>
+        <button id="show-all" class="cta mt-4">
+          {list.length === 1
+            ? "Mostra l’area"
+            : "Mostra tutte le " + list.length + " aree"}
+        </button>
+      </div>
       <div
         data-pending={list.some((a) => !a.last_verified) ? "yes" : "no"}
         id="grid"
@@ -126,10 +149,17 @@ const pdf = "";
           <div
             class="relative"
             data-card
-            data-text={[a.nome, a.indirizzo, a.comune, a.regione].join(" ")}
+            data-text={[
+              a.nome,
+              a.indirizzo,
+              a.comune,
+              a.regione,
+              ...a.punti_interesse,
+            ].join(" ")}
             data-lat={a.lat}
             data-lng={a.lng}
             data-id={a.id}
+            data-region={a.regione}
             data-price={
               a.prezzo_notte_medio === "Gratuito"
                 ? 0
@@ -138,8 +168,10 @@ const pdf = "";
             data-flags={[
               a.apertura.invernale,
               a.servizi.elettricita,
-              a.servizi.acque_grigie && a.servizi.acque_nere && a.servizi.acqua,
-              a.prezzo_notte_medio === "Gratuito",
+              a.servizi.acque_grigie || a.servizi.acque_nere,
+              /\bgratuit[oa]\b/i.test(
+                a.prezzo_notte_medio + " " + a.apertura.note,
+              ),
               a.categoria === "campeggio",
               a.categoria === "parcheggio",
               a.categoria === "area-sosta",
