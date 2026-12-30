@@ -8,13 +8,69 @@ export async function getStaticPaths() {
   }));
 }
 const { g } = Astro.props;
-const { Content } = await render(g);
+const { Content, headings } = await render(g);
 ---
 
-<Layout {...g.data}>
+<Layout
+  title={g.data.title}
+  description={g.data.description}
+  json={{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.data.title,
+    description: g.data.description,
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+    inLanguage: "it-IT",
+  }}
+>
   <article>
     <a href="/guide/">← Guide</a>
     <h1 class="my-6">{g.data.title}</h1>
+    {g.data.featured && (
+      <>
+        <img
+          class="w-full rounded-2xl"
+          src="/5.webp"
+          width="762"
+          height="333"
+          alt="Camper in un paesaggio alpino innevato"
+        />
+        <div class="box my-6">
+          <strong>Vai alla zona che ti interessa</strong>
+          <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+            {headings
+              .filter((h) => h.depth === 2)
+              .map((h) => (
+                <li>
+                  <a href={"#" + h.slug}>{h.text}</a>
+                </li>
+              ))}
+          </ol>
+        </div>
+      </>
+    )}
     <Content />
+    {g.data.featured && (
+      <>
+        <aside class="box mt-8 !bg-emerald-50">
+          <h3>Vuoi ricevere gli itinerari invernali e la mappa offline?</h3>
+          <p>
+            Stiamo preparando mappe Google offline e itinerari pronti da
+            scaricare per weekend in montagna senza pensieri.
+          </p>
+          <button disabled class="cta !cursor-not-allowed">
+            Iscrizioni in arrivo
+          </button>
+        </aside>
+        <aside class="mt-6 border-l-4 border-amber-400 pl-4 text-sm">
+          <strong>Aiutaci a mantenere i dati aggiornati</strong>
+          <p>
+            Hai trovato una tariffa diversa o un’area chiusa? Annota il nome
+            della sosta, il comune e la data della visita. Il modulo per le
+            segnalazioni sarà disponibile qui.
+          </p>
+        </aside>
+      </>
+    )}
   </article>
 </Layout>
