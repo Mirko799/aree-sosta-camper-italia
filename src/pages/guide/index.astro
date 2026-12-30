@@ -1,0 +1,22 @@
+---
+import Layout from "../../Layout.astro";
+import { getCollection } from "astro:content";
+const guides = await getCollection("guide");
+---
+
+<Layout
+  title="Guide per camper e van | SostaAlpina"
+  description="Consigli pratici per scegliere le soste, preparare il camper e visitare i borghi italiani."
+>
+  <article>
+    <h1>Guide per camper e van</h1>
+    {guides.map((g) => (
+      <section>
+        <h2>
+          <a href={"/guide/" + g.id + "/"}>{g.data.title}</a>
+        </h2>
+        <p>{g.data.description}</p>
+      </section>
+    ))}
+  </article>
+</Layout>

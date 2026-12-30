@@ -1,0 +1,153 @@
+---
+import Layout from "../../../Layout.astro";
+import { areas, slug, categories } from "../../../types/area";
+import {
+  Zap,
+  Droplets,
+  Toilet,
+  ShowerHead,
+  Lightbulb,
+  GlassWater,
+  Funnel,
+  Navigation,
+} from "@lucide/astro";
+export function getStaticPaths() {
+  return areas.map((a) => ({
+    params: { regione: slug(a.regione), slug: a.slug },
+    props: { a },
+  }));
+}
+const { a } = Astro.props;
+const region = "/regioni/" + slug(a.regione) + "/";
+const crumbs = [
+  ["Italia", "/"],
+  [a.regione, region],
+  [a.nome, Astro.url.pathname],
+];
+const json = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type":
+        a.categoria === "parcheggio-sicuro" ? "ParkingFacility" : "Campground",
+      name: a.nome,
+      description:
+        (a.demo ? "Esempio dimostrativo. " : "") + a.descrizione_breve,
+      url: new URL(Astro.url.pathname, Astro.site),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: a.indirizzo,
+        addressLocality: a.comune,
+        addressRegion: a.regione,
+        addressCountry: "IT",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lng },
+      priceRange: a.prezzo_notte_medio,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map(([name, path], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: new URL(path, Astro.site),
+      })),
+    },
+  ],
+};
+const date = new Date(a.last_verified)
+  .toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" })
+  .replace(/[a-z]/, (c) => c.toUpperCase());
+const services = [
+  ["Acqua pulita", GlassWater, a.servizi.acqua],
+  ["Acque grigie", Funnel, a.servizi.acque_grigie],
+  ["Acque nere", Droplets, a.servizi.acque_nere],
+  ["Elettricità", Zap, a.servizi.elettricita],
+  ["Docce", ShowerHead, a.servizi.docce],
+  ["Bagni", Toilet, a.servizi.bagni],
+  ["Illuminazione", Lightbulb, a.servizi.illuminazione],
+] as const;
+---
+
+<Layout
+  title={a.nome + " a " + a.comune + " | SostaAlpina"}
+  description={a.descrizione_breve}
+  json={json}
+>
+  <article>
+    <a href="/">Italia</a> / <a href={region}>{a.regione}</a> /{" "}
+    {categories[a.categoria]}
+    <h1 class="my-4">{a.nome}</h1>
+    {a.demo && (
+      <p class="bg-amber-100 p-3 rounded-xl">
+        Scheda dimostrativa. Data, servizi e coordinate sono di esempio. Non
+        usare per pianificare la sosta.
+      </p>
+    )}
+    <b class="inline-block bg-green-100 rounded-full px-3 text-sm">
+      {a.demo ? "Esempio · " : ""}Verificato il: {date}
+    </b>
+    <p>
+      {a.indirizzo} ({a.provincia}) · {a.regione}
+    </p>
+    <img
+      class="rounded-2xl w-full aspect-[2.24] object-cover"
+      src={a.foto || "/alpi.webp"}
+      alt=""
+    />
+    <p>{a.descrizione_breve}</p>
+    <div class="fixed z-10 bottom-0 inset-x-0 bg-white p-3 sm:static sm:bg-transparent sm:p-0">
+      <a
+        class="cta w-full"
+        target="_blank"
+        rel="noopener noreferrer"
+        href={
+          "https://www.google.com/maps/dir/?api=1&destination=" +
+          a.lat +
+          "," +
+          a.lng
+        }
+      >
+        {" "}
+        <Navigation />
+        Avvia navigazione su Google Maps
+      </a>
+    </div>
+    <h2>Informazioni sulla sosta</h2>
+    <div class="box">
+      Apertura {a.apertura.tipo} ·{" "}
+      {a.apertura.invernale ? "Anche in inverno" : "Chiusa in inverno"}
+      <br />
+      {a.apertura.note}
+      <br />
+      Prezzo medio per notte <b>{a.prezzo_notte_medio}</b>
+      <br />
+      Fondo <b>{a.servizi.fondo}</b>
+    </div>
+    <h2>Servizi</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {services.map(([label, Icon, state]) => (
+        <div class:list={["box !p-4", !state && "text-slate-500"]}>
+          <Icon />
+          <b>{label}</b>
+          <br />
+          {state === undefined
+            ? "Da verificare"
+            : state
+              ? "Disponibile"
+              : "Non presente"}
+        </div>
+      ))}
+    </div>
+    <h2>Nei dintorni</h2>
+    <ul>
+      {a.punti_interesse.map((p) => (
+        <li>{p}</li>
+      ))}
+    </ul>
+    <aside class="box mt-8">
+      <h3>Consigliati per la sosta in montagna</h3>
+      <p>Cunei di livellamento, torcia frontale e tappetino isolante.</p>
+    </aside>
+  </article>
+</Layout>

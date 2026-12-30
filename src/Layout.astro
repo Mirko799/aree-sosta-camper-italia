@@ -1,0 +1,70 @@
+---
+import "@fontsource-variable/manrope";
+import "./style.css";
+import { MountainSnow, BookOpen, Map, Heart } from "@lucide/astro";
+interface Props {
+  title: string;
+  description: string;
+  json?: unknown;
+}
+const { title, description, json } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content={new URL("/alpi.webp", url)} />
+    {json && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(json).replaceAll("<", "\\u003c")}
+      />
+    )}
+  </head>
+  <body>
+    <header class="wrap flex items-center justify-between h-18">
+      <a
+        href="/"
+        class="flex items-center gap-2 font-extrabold tracking-tight text-xl sm:text-2xl"
+      >
+        <MountainSnow size={36} stroke-width={2.5} />
+        SostaAlpina
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-9 text-sm font-bold">
+        <a class="hidden sm:flex" href="/#aree">
+          Aree sosta
+        </a>
+        <a href="/#regioni">
+          <Map />
+          Regioni
+        </a>
+        <a href="/guide/">
+          <BookOpen />
+          Guide
+        </a>
+        <a href="/?preferiti=1#aree" aria-label="Preferiti">
+          <Heart />
+          <span class="hidden sm:inline">Preferiti</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap border-t border-black/10 mt-16 py-10 text-sm">
+      SostaAlpina · Borghi e montagne d’Italia
+    </footer>
+  </body>
+</html>

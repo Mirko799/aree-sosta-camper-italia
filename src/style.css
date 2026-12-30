@@ -1,0 +1,129 @@
+@import "tailwindcss";
+body {
+  background: #faf9f5;
+  color: #153e33;
+  font-family: "Manrope Variable", sans-serif;
+}
+.wrap {
+  width: min(1160px, 91%);
+  margin: auto;
+}
+nav a,
+.pill,
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+nav svg,
+.pill svg,
+.cta svg {
+  width: 18px;
+  height: 18px;
+}
+nav a:hover,
+article a {
+  text-decoration: underline;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.55rem);
+}
+h2 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+}
+h3 {
+  font-size: 1.2rem;
+}
+.hero {
+  background: #fff0ce url("/alpi.webp") center 62% / cover no-repeat;
+}
+.pill,
+.cta {
+  font-size: 0.875rem;
+  font-weight: 750;
+  padding: 0.68rem 1rem;
+  border-radius: 99px;
+  background: white;
+  border: 1px solid #d6ddd6;
+}
+.pill:hover {
+  border-color: #235541;
+}
+.pill[aria-pressed="true"] {
+  background: #184e3b;
+  color: white;
+}
+.cta {
+  background: #ffbb44;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  justify-content: center;
+}
+.cta:hover {
+  background: #ffca66;
+}
+.box {
+  background: white;
+  border: 1px solid #e4e6df;
+  border-radius: 18px;
+  padding: 1.4rem;
+}
+article {
+  max-width: 760px;
+  margin: 3rem auto;
+  width: 91%;
+  line-height: 1.8;
+}
+article h2 {
+  margin: 2rem 0 1rem;
+}
+article p {
+  margin: 1rem 0;
+  color: #415360;
+}
+article ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+@media (max-width: 850px) {
+  .hero {
+    background-image:
+      linear-gradient(90deg, #ffefcf 10%, transparent), url("/alpi.webp");
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    background:
+      linear-gradient(#ffedc9 52%, transparent 73%),
+      url("/alpi.webp") 85% bottom/auto 46% no-repeat,
+      #ffedc9;
+    padding-bottom: 10rem;
+  }
+  nav a:not(:last-child) svg {
+    display: none;
+  }
+  .pill {
+    font-size: 0.78rem;
+    padding: 0.58rem 0.75rem;
+  }
+}
+@media (width < 640px) {
+  nav a:first-child { display: none; }
+}
+@media (width < 370px) {
+  header > a { font-size: 1rem; gap: .25rem; }
+  header nav { gap: .6rem; font-size: .8rem; }
+  .cta { padding-inline: .65rem; font-size: .8rem; }
+  select { max-width: 8rem; }
+}

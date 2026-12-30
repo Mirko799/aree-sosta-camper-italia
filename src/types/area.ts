@@ -1,0 +1,56 @@
+import { z } from "astro/zod";
+import data from "../data/aree-sosta.json";
+const s = z.string().trim().min(1),
+  b = z.boolean();
+export const schema = z.object({
+  id: s,
+  slug: s.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  nome: s,
+  regione: s,
+  provincia: s.regex(/^[A-Z]{2}$/),
+  comune: s,
+  indirizzo: s,
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+  categoria: z.enum(["area-sosta", "parcheggio-sicuro", "agricampeggio"]),
+  servizi: z.object({
+    acqua: b.optional(),
+    acque_grigie: b,
+    acque_nere: b,
+    elettricita: b,
+    docce: b,
+    bagni: b,
+    illuminazione: b,
+    fondo: z.enum(["asfalto", "autobloccanti", "ghiaia", "erba", "misto"]),
+  }),
+  apertura: z.object({
+    tipo: z.enum(["annuale", "stagionale"]),
+    invernale: b,
+    note: z.string(),
+  }),
+  prezzo_notte_medio: s,
+  punti_interesse: z.array(s),
+  last_verified: z.iso.date(),
+  descrizione_breve: s,
+  demo: b.optional(),
+  foto: s.optional(),
+});
+export type Area = z.infer<typeof schema>;
+export const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+export const areas = z
+  .array(schema)
+  .refine(
+    (rows) =>
+      ["id", "slug"].every(
+        (k) =>
+          new Set(rows.map((a) => a[k as "id" | "slug"])).size === rows.length,
+      ),
+    "ID o slug duplicato",
+  )
+  .parse(data);
+export const regions = [...new Set(areas.map((a) => a.regione))].sort();
+export const categories = {
+  "area-sosta": "Area sosta",
+  "parcheggio-sicuro": "Parcheggio sicuro",
+  agricampeggio: "Agricampeggio",
+};

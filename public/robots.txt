@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aree-sosta-camper-italia.vercel.app/sitemap-index.xml

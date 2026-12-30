@@ -1,0 +1,12 @@
+---
+import Directory from "../../Directory.astro";
+import { regions, slug } from "../../types/area";
+export function getStaticPaths() {
+  return regions.map((region) => ({
+    params: { regione: slug(region) },
+    props: { region },
+  }));
+}
+---
+
+<Directory region={Astro.props.region} />

@@ -1,0 +1,20 @@
+---
+import Layout from "../../Layout.astro";
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  return (await getCollection("guide")).map((g) => ({
+    params: { slug: g.id },
+    props: { g },
+  }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+---
+
+<Layout {...g.data}>
+  <article>
+    <a href="/guide/">← Guide</a>
+    <h1 class="my-6">{g.data.title}</h1>
+    <Content />
+  </article>
+</Layout>

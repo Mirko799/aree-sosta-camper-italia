@@ -1,0 +1,200 @@
+[
+  {
+    "id": "1",
+    "slug": "area-sosta-tre-cime",
+    "nome": "Area Sosta Tre Cime",
+    "regione": "Veneto",
+    "provincia": "BL",
+    "comune": "Auronzo di Cadore",
+    "indirizzo": "Località Auronzo di Cadore (indicativa)",
+    "lat": 46.55,
+    "lng": 12.44,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "acque_grigie": true,
+      "acque_nere": true,
+      "elettricita": true,
+      "docce": false,
+      "bagni": true,
+      "illuminazione": true,
+      "fondo": "ghiaia"
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Controlla la percorribilità in caso di neve."
+    },
+    "prezzo_notte_medio": "20-25 €",
+    "punti_interesse": ["Lago di Misurina", "Sentieri delle Tre Cime"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Auronzo di Cadore per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Lago di Misurina.",
+    "demo": true,
+    "foto": "/0.webp"
+  },
+  {
+    "id": "2",
+    "slug": "agricampeggio-val-di-funes",
+    "nome": "Agricampeggio Val di Funes",
+    "regione": "Trentino-Alto Adige",
+    "provincia": "BZ",
+    "comune": "Funes",
+    "indirizzo": "Località Funes (indicativa)",
+    "lat": 46.64,
+    "lng": 11.68,
+    "categoria": "agricampeggio",
+    "servizi": {
+      "acqua": true,
+      "acque_grigie": true,
+      "acque_nere": true,
+      "elettricita": true,
+      "docce": true,
+      "bagni": true,
+      "illuminazione": true,
+      "fondo": "erba"
+    },
+    "apertura": {
+      "tipo": "stagionale",
+      "invernale": false,
+      "note": "Da maggio a settembre."
+    },
+    "prezzo_notte_medio": "28 €",
+    "punti_interesse": ["Santa Maddalena", "Sentiero delle Odle"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Funes per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Santa Maddalena.",
+    "demo": true,
+    "foto": "/1.webp"
+  },
+  {
+    "id": "3",
+    "slug": "parcheggio-lago-di-molveno",
+    "nome": "Parcheggio Lago di Molveno",
+    "regione": "Trentino-Alto Adige",
+    "provincia": "TN",
+    "comune": "Molveno",
+    "indirizzo": "Località Molveno (indicativa)",
+    "lat": 46.14,
+    "lng": 10.96,
+    "categoria": "parcheggio-sicuro",
+    "servizi": {
+      "acqua": false,
+      "acque_grigie": false,
+      "acque_nere": false,
+      "elettricita": false,
+      "docce": false,
+      "bagni": false,
+      "illuminazione": true,
+      "fondo": "asfalto"
+    },
+    "apertura": {
+      "tipo": "stagionale",
+      "invernale": false,
+      "note": "Da maggio a settembre."
+    },
+    "prezzo_notte_medio": "Gratuito",
+    "punti_interesse": ["Lungolago", "Impianti del Pradel"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Molveno per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Lungolago.",
+    "demo": true,
+    "foto": "/2.webp"
+  },
+  {
+    "id": "4",
+    "slug": "area-sosta-di-fenis",
+    "nome": "Area Sosta di Fénis",
+    "regione": "Valle d'Aosta",
+    "provincia": "AO",
+    "comune": "Fénis",
+    "indirizzo": "Località Fénis (indicativa)",
+    "lat": 45.73,
+    "lng": 7.49,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "acque_grigie": true,
+      "acque_nere": true,
+      "elettricita": false,
+      "docce": false,
+      "bagni": true,
+      "illuminazione": true,
+      "fondo": "autobloccanti"
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Controlla la percorribilità in caso di neve."
+    },
+    "prezzo_notte_medio": "15 €",
+    "punti_interesse": ["Castello di Fénis", "Ciclabile della Dora"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Fénis per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Castello di Fénis.",
+    "demo": true,
+    "foto": "/3.webp"
+  },
+  {
+    "id": "5",
+    "slug": "agricampeggio-langhe",
+    "nome": "Agricampeggio Langhe",
+    "regione": "Piemonte",
+    "provincia": "CN",
+    "comune": "Barolo",
+    "indirizzo": "Località Barolo (indicativa)",
+    "lat": 44.61,
+    "lng": 7.94,
+    "categoria": "agricampeggio",
+    "servizi": {
+      "acqua": true,
+      "acque_grigie": true,
+      "acque_nere": true,
+      "elettricita": true,
+      "docce": true,
+      "bagni": true,
+      "illuminazione": false,
+      "fondo": "misto"
+    },
+    "apertura": {
+      "tipo": "stagionale",
+      "invernale": false,
+      "note": "Da maggio a settembre."
+    },
+    "prezzo_notte_medio": "24 €",
+    "punti_interesse": ["Borgo di Barolo", "Sentieri tra le vigne"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Barolo per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Borgo di Barolo.",
+    "demo": true,
+    "foto": "/4.webp"
+  },
+  {
+    "id": "6",
+    "slug": "area-sosta-bormio",
+    "nome": "Area Sosta Bormio",
+    "regione": "Lombardia",
+    "provincia": "SO",
+    "comune": "Bormio",
+    "indirizzo": "Località Bormio (indicativa)",
+    "lat": 46.46,
+    "lng": 10.37,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "acque_grigie": true,
+      "acque_nere": true,
+      "elettricita": true,
+      "docce": true,
+      "bagni": true,
+      "illuminazione": true,
+      "fondo": "ghiaia"
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Controlla la percorribilità in caso di neve."
+    },
+    "prezzo_notte_medio": "30 €",
+    "punti_interesse": ["Centro storico", "Piste di Bormio"],
+    "last_verified": "2026-12-30",
+    "descrizione_breve": "Una tappa a Bormio per esplorare i dintorni in camper. Prima meta consigliata per il weekend: Centro storico.",
+    "demo": true,
+    "foto": "/5.webp"
+  }
+]
