@@ -1,0 +1,96 @@
+---
+import Layout from "../../Layout.astro";
+import GuideFooter from "../../components/GuideFooter.astro";
+import { freeGuide } from "../../freeGuide";
+import { areas, slug } from "../../types/area";
+
+const { title, description, dateModified } = freeGuide.data;
+const free = /\bgratuit[oa]\b/i;
+const stops = areas
+  .filter(
+    (a) =>
+      a.last_verified &&
+      (free.test(a.prezzo_notte_medio) || free.test(a.apertura.note)),
+  )
+  .sort((a, b) => a.comune.localeCompare(b.comune, "it"));
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  json={{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    dateModified,
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+    inLanguage: "it-IT",
+  }}
+>
+  <article>
+    <a href="/guide/">← Guide</a>
+    <h1 class="my-6">{title}</h1>
+    <p>
+      Prima di scegliere dove dormire, controlla due cose separate. Quanto costa
+      lasciare il camper? Puoi restare fino al mattino?{" "}
+      <strong>
+        La sosta gratuita non garantisce il permesso di pernottare.
+      </strong>
+    </p>
+    <ul class="space-y-2">
+      <li>
+        Leggi i cartelli all’ingresso e vicino allo stallo. Controlla divieti
+        notturni, orari e giorni di mercato, anche per la mattina successiva.
+      </li>
+      <li>
+        In un parcheggio tieni chiuso il tendalino e lascia sedie e tavolo a
+        bordo.
+      </li>
+      <li>Porta via i rifiuti e usa solo i punti di scarico autorizzati.</li>
+    </ul>
+    <h2>Aree e parcheggi gratuiti verificati (o con fascia gratuita)</h2>
+    <p>
+      Qui trovi le soste per cui la tariffa o le note di apertura indicano un
+      periodo gratuito. Apri la scheda per vedere le coordinate e i servizi.
+    </p>
+    <div class="grid gap-4">
+      {stops.map((a) => (
+        <section class="box">
+          <span class="text-sm font-bold text-emerald-800">
+            {a.comune} · {a.regione}
+          </span>
+          <h3 class="mt-2">
+            <a href={"/aree/" + slug(a.regione) + "/" + a.slug + "/"}>
+              {a.nome}
+            </a>
+          </h3>
+          <p class="rounded-lg bg-emerald-50 p-3 font-bold">
+            {a.prezzo_notte_medio}
+          </p>
+          <p>{a.apertura.note}</p>
+          {a.servizi.acque_grigie && a.servizi.acque_nere && (
+            <p>Disponibile lo scarico delle acque grigie e nere.</p>
+          )}
+          <p class="!mb-0">{a.descrizione_breve}</p>
+        </section>
+      ))}
+    </div>
+    <h2>Altre aree dove verificare la tariffa in loco</h2>
+    <p>
+      Se il prezzo manca, chiedi al gestore il costo per una notte nelle tue
+      date e quali servizi sono inclusi. Una tariffa giornaliera per auto può
+      essere diversa da quella per camper.
+    </p>
+    <p>
+      Per confrontare elettricità, scarico e docce consulta la{" "}
+      <a href="/guide/sosta-camper-montagna-inverno/">
+        guida alle soste in montagna d’inverno
+      </a>
+      . Trovi campeggi e parcheggi in Veneto, Trentino-Alto Adige, Lombardia,
+      Piemonte, Valle d’Aosta, Friuli-Venezia Giulia e Abruzzo.
+    </p>
+    <GuideFooter />
+  </article>
+</Layout>

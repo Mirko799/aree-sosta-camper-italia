@@ -1,7 +1,8 @@
 ---
 import Layout from "../../Layout.astro";
 import { getCollection } from "astro:content";
-const guides = (await getCollection("guide")).sort(
+import { freeGuide } from "../../freeGuide";
+const guides = [freeGuide, ...(await getCollection("guide"))].sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured),
 );
 ---
@@ -21,14 +22,18 @@ const guides = (await getCollection("guide")).sort(
           {data.featured && (
             <img
               class="mb-5 w-full rounded-xl"
-              src="/5.webp"
+              src={id === freeGuide.id ? "/0.webp" : "/5.webp"}
               width="762"
               height="333"
               alt=""
             />
           )}
           <span class="text-xs font-bold uppercase tracking-widest">
-            {data.featured ? "In evidenza" : "Consigli pratici"}
+            {id === freeGuide.id
+              ? "Soste gratuite"
+              : data.featured
+                ? "Inverno"
+                : "Consigli pratici"}
           </span>
           <h2 class="!mt-2">{data.title}</h2>
           <p>{data.description}</p>
