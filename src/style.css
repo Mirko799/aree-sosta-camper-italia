@@ -143,3 +143,11 @@ article ul {
 .pill[hidden] {
   display: none;
 }
+header nav a {
+  min-height: 44px;
+  white-space: nowrap;
+}
+header nav a:last-child {
+  min-width: 32px;
+  justify-content: center;
+}
