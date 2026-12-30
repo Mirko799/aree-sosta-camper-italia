@@ -1,3 +1,5 @@
+import { distanceKm } from "./distance";
+
 const el = (id: string) => document.getElementById(id)!;
 const query = el("query") as HTMLInputElement;
 const region = document.querySelector<HTMLSelectElement>("#region");
@@ -125,14 +127,9 @@ function locate() {
   status.textContent = "Ricerca della posizione…";
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => {
-      const rad = (v: number) => (v * Math.PI) / 180;
+      const origin = { lat: coords.latitude, lng: coords.longitude };
       for (const a of cards) {
-        const h =
-          Math.sin(rad(a.lat - coords.latitude) / 2) ** 2 +
-          Math.cos(rad(coords.latitude)) *
-            Math.cos(rad(a.lat)) *
-            Math.sin(rad(a.lng - coords.longitude) / 2) ** 2;
-        a.km = 12742 * Math.asin(Math.sqrt(Math.min(1, h)));
+        a.km = distanceKm(a, origin);
         a.node.querySelector(".km")!.textContent =
           a.km.toLocaleString("it-IT", { maximumFractionDigits: 2 }) +
           " km circa in linea d’aria";
