@@ -5,9 +5,10 @@ import { MountainSnow, BookOpen, Map, Heart } from "@lucide/astro";
 interface Props {
   title: string;
   description: string;
+  ogType?: "website" | "article";
   json?: unknown;
 }
-const { title, description, json } = Astro.props;
+const { title, description, json, ogType = "website" } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -22,7 +23,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:image" content={new URL("/alpi.webp", url)} />
     {json && (

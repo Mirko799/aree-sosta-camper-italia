@@ -2,6 +2,7 @@
 title: "Dove sostare in camper in montagna d'inverno: aree e parcheggi verificati"
 description: "Trova aree sosta e parcheggi verificati per camper in Veneto, Trentino-Alto Adige, Lombardia, Piemonte, Valle d'Aosta, Friuli e Abruzzo."
 featured: true
+dateModified: "2026-12-30"
 ---
 
 Se arrivi il venerdì sera, scegli prima dove dormire e poi dove lasciare il camper per sciare. **Un parcheggio aperto 24 ore può vietare la sosta notturna ai camper.** Controlla la segnaletica e le ordinanze del Comune anche quando la scheda riporta un’apertura annuale.

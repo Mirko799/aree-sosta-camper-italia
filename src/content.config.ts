@@ -7,6 +7,7 @@ export const collections = {
     schema: z.object({
       title: z.string(),
       description: z.string(),
+      dateModified: z.iso.date().optional(),
       featured: z.boolean().default(false),
     }),
   }),

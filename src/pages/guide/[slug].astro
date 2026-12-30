@@ -12,12 +12,14 @@ const { Content, headings } = await render(g);
 ---
 
 <Layout
+  ogType="article"
   title={g.data.title}
   description={g.data.description}
   json={{
     "@context": "https://schema.org",
     "@type": "Article",
     headline: g.data.title,
+    dateModified: g.data.dateModified,
     description: g.data.description,
     mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
     inLanguage: "it-IT",
