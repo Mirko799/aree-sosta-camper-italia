@@ -1,0 +1,63 @@
+---
+import Layout from "../Layout.astro";
+import { areas } from "../types/area";
+const latest = areas
+  .map((a) => a.last_verified)
+  .filter(Boolean)
+  .sort()
+  .at(-1);
+---
+
+<Layout
+  title="Chi siamo e come verifichiamo le soste | SostaAlpina"
+  description="Scopri come SostaAlpina controlla posizione, servizi, aperture invernali e divieti delle aree camper e dei parcheggi di montagna in Italia."
+>
+  <article>
+    <h1>Chi siamo</h1>
+    <p>
+      SostaAlpina è una directory indipendente di aree sosta camper, campeggi e
+      parcheggi in montagna in Italia. È nata per evitare sorprese all’arrivo,
+      come uno scarico chiuso per gelo o un divieto di sosta notturna accanto
+      agli impianti.
+    </p>
+    <h2>Come verifichiamo i dati</h2>
+    <ol class="list-decimal pl-6 space-y-4 marker:font-bold">
+      <li>
+        <strong>Posizione.</strong> Controlliamo manualmente la vista
+        satellitare di Google Maps per individuare il piazzale e le vie di
+        accesso.
+      </li>
+      <li>
+        <strong>Esperienze sul posto.</strong> Leggiamo le recensioni più
+        recenti dei camperisti cercando indicazioni su servizi, tariffe,
+        aperture invernali e divieti.
+      </li>
+      <li>
+        <strong>Data del controllo.</strong> Aggiorniamo il campo{" "}
+        <code>last_verified</code> della scheda.{" "}
+        {latest && (
+          <>
+            L’ultimo aggiornamento della directory risale al{" "}
+            <time datetime={latest}>
+              {latest.split("-").reverse().join("/")}
+            </time>
+            .
+          </>
+        )}
+      </li>
+    </ol>
+    <h2>Prima di partire</h2>
+    <p>
+      La verifica avviene a distanza e le immagini sono illustrative. Prezzi e
+      aperture possono cambiare. Chiedi conferma al gestore e controlla le
+      ordinanze e la segnaletica locale, soprattutto se vuoi fermarti per la
+      notte.
+    </p>
+    <p>
+      Le segnalazioni sono sempre benvenute. Per aiutarci a correggere una
+      scheda, annota il nome dell’area, la data della visita e cosa è cambiato.
+      Il modulo di segnalazione è ancora in preparazione.
+    </p>
+    <a href="/#aree">Esplora le aree sosta</a>
+  </article>
+</Layout>

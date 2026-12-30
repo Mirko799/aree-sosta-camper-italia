@@ -10,6 +10,8 @@ import {
   GlassWater,
   Funnel,
   Navigation,
+  Copy,
+  BadgeCheck,
 } from "@lucide/astro";
 export function getStaticPaths() {
   return areas.map((a) => ({
@@ -60,11 +62,8 @@ const json = {
     },
   ],
 };
-const date =
-  a.last_verified &&
-  new Date(a.last_verified)
-    .toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" })
-    .replace(/[a-z]/, (c) => c.toUpperCase());
+const date = a.last_verified?.split("-").reverse().join("/");
+const gps = [a.lat, a.lng];
 const services = [
   ["Acqua pulita", GlassWater, a.servizi.acqua],
   ["Acque grigie", Funnel, a.servizi.acque_grigie],
@@ -86,8 +85,8 @@ const services = [
     {categories[a.categoria]}
     <h1 class="my-4">{a.nome}</h1>
     {date ? (
-      <b class="bg-green-100 rounded-full px-3 text-sm">
-        Verificato il: {date}
+      <b class="inline-flex items-center gap-2 bg-green-100 rounded-full px-3 py-1 text-sm">
+        <BadgeCheck size={18} /> Dati verificati al {date}
       </b>
     ) : (
       <p class="bg-amber-100 p-3 rounded-xl">
@@ -104,24 +103,27 @@ const services = [
       alt=""
     />
     <p>{a.descrizione_breve}</p>
-    <div class="fixed z-10 bottom-0 inset-x-0 bg-white p-3 sm:static sm:bg-transparent sm:p-0">
+    <div class="actions" role="group" aria-label="Azioni GPS">
       <a
-        class="cta w-full"
+        class="cta"
         target="_blank"
         rel="noopener noreferrer"
-        href={
-          date
-            ? "https://www.google.com/maps/dir/?api=1&destination=" +
-              a.lat +
-              "," +
-              a.lng
-            : "https://www.google.com/maps/search/?api=1&query=" +
-              encodeURIComponent([a.nome, a.comune, "Italia"].join(", "))
-        }
+        href={"https://www.google.com/maps?q=" + gps.join(",")}
       >
-        <Navigation />
-        {date ? "Avvia navigazione su Google Maps" : "Cerca su Google Maps"}
+        <Navigation /> Apri in Google Maps
       </a>
+      <button class="cta" id="copy-gps" type="button">
+        <Copy />
+        <span aria-live="polite">Copia coordinate GPS</span>
+      </button>
+      <label id="manual-gps" hidden class="col-span-2 text-sm" role="status">
+        Copia manualmente le coordinate
+        <input
+          readonly
+          value={gps.join(", ")}
+          class="w-full border rounded-lg p-2 text-base"
+        />
+      </label>
     </div>
     <h2>Informazioni sulla sosta</h2>
     <div class="box">
@@ -165,3 +167,69 @@ const services = [
     </aside>
   </article>
 </Layout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#copy-gps")!;
+  const label = button.querySelector("span")!;
+  const manual = document.getElementById("manual-gps")!;
+  const field = manual.querySelector("input")!;
+  let timer: number | undefined;
+  button.addEventListener("click", async () => {
+    window.clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(field.value);
+      manual.hidden = true;
+      label.textContent = "Copiate!";
+      timer = window.setTimeout(() => {
+        label.textContent = "Copia coordinate GPS";
+      }, 2200);
+    } catch {
+      label.textContent = "Copia coordinate GPS";
+      manual.hidden = false;
+      field.focus();
+      field.select();
+    }
+  });
+</script>
+<style>
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .actions .cta {
+    min-height: 52px;
+    text-decoration: none;
+    padding: 0.7rem 0.45rem;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #copy-gps {
+    background: #eef5ef;
+    border: 1px solid #90ab9e;
+  }
+  #copy-gps:hover {
+    background: #dcece1;
+  }
+  @media (max-width: 767px) {
+    .actions {
+      position: fixed;
+      z-index: 10;
+      inset: auto 0 0;
+      background: white;
+      box-shadow: 0 -4px 20px #153e3314;
+      padding: 0.65rem 0.65rem calc(0.65rem + env(safe-area-inset-bottom));
+    }
+    .actions .cta {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    :global(body:has(.actions)) {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+    :global(body:has(#manual-gps:not([hidden]))) {
+      padding-bottom: calc(11rem + env(safe-area-inset-bottom));
+    }
+  }
+</style>

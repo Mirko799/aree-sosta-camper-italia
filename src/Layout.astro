@@ -56,6 +56,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
           <BookOpen />
           Guide
         </a>
+        <a class="max-lg:!hidden" href="/chi-siamo/">
+          Chi siamo
+        </a>
         <a href="/?preferiti=1#aree" aria-label="Preferiti">
           <Heart />
           <span class="hidden sm:inline">Preferiti</span>
@@ -66,7 +69,17 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <footer class="wrap border-t border-black/10 mt-16 py-10 text-sm">
-      SostaAlpina · Borghi e montagne d’Italia
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span>SostaAlpina · Borghi e montagne d’Italia</span>
+        <div class="flex gap-6 font-bold underline">
+          <a class="py-3" href="/chi-siamo/">
+            Chi siamo
+          </a>
+          <a class="py-3" href="/privacy/">
+            Privacy
+          </a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
