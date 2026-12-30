@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 import data from "../data/aree-sosta.json";
 const s = z.string().trim().min(1),
-  b = z.boolean();
+  b = z.boolean().nullable();
 export const schema = z.object({
   id: s,
   slug: s.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
@@ -12,7 +12,13 @@ export const schema = z.object({
   indirizzo: s,
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
-  categoria: z.enum(["area-sosta", "parcheggio-sicuro", "agricampeggio"]),
+  categoria: z.enum([
+    "area-sosta",
+    "parcheggio-sicuro",
+    "agricampeggio",
+    "parcheggio",
+    "campeggio",
+  ]),
   servizi: z.object({
     acqua: b.optional(),
     acque_grigie: b,
@@ -21,18 +27,20 @@ export const schema = z.object({
     docce: b,
     bagni: b,
     illuminazione: b,
-    fondo: z.enum(["asfalto", "autobloccanti", "ghiaia", "erba", "misto"]),
+    fondo: z
+      .enum(["asfalto", "autobloccanti", "ghiaia", "erba", "misto"])
+      .nullable(),
   }),
   apertura: z.object({
-    tipo: z.enum(["annuale", "stagionale"]),
+    tipo: z.enum(["annuale", "stagionale"]).nullable(),
     invernale: b,
     note: z.string(),
   }),
   prezzo_notte_medio: s,
   punti_interesse: z.array(s),
-  last_verified: z.iso.date(),
+  last_verified: z.iso.date().nullable(),
   descrizione_breve: s,
-  demo: b.optional(),
+
   foto: s.optional(),
 });
 export type Area = z.infer<typeof schema>;
@@ -50,6 +58,8 @@ export const areas = z
   .parse(data);
 export const regions = [...new Set(areas.map((a) => a.regione))].sort();
 export const categories = {
+  parcheggio: "Parcheggio",
+  campeggio: "Campeggio",
   "area-sosta": "Area sosta",
   "parcheggio-sicuro": "Parcheggio sicuro",
   agricampeggio: "Agricampeggio",

@@ -67,15 +67,22 @@ function update() {
     (count
       ? count + (count === 1 ? " risultato" : " risultati")
       : "Nessun risultato. Prova a cambiare i filtri o salva una sosta.") +
-    (el("grid").dataset.demo === "yes"
-      ? " · Dati dimostrativi e immagini illustrative"
+    (el("grid").dataset.pending === "yes"
+      ? " · Accesso e servizi da verificare · Immagini illustrative"
       : "");
   el("reset").hidden =
     !favorites && !term && !filters.some((f) => f.ariaPressed === "true");
 }
+filters.forEach((f, i) => {
+  f.hidden = !cards.some((c) => c.flags[i] === "1");
+});
 filters.forEach(
   (f) =>
     (f.onclick = () => {
+      if (filters.indexOf(f) >= 4)
+        filters.slice(4).forEach((other) => {
+          if (other !== f) other.ariaPressed = "false";
+        });
       f.ariaPressed = String(f.ariaPressed !== "true");
       update();
     }),
@@ -112,7 +119,7 @@ function locate() {
         a.km = 12742 * Math.asin(Math.sqrt(Math.min(1, h)));
         a.node.querySelector(".km")!.textContent =
           a.km.toLocaleString("it-IT", { maximumFractionDigits: 2 }) +
-          " km in linea d’aria";
+          " km circa in linea d’aria";
       }
       geo.disabled = false;
       status.textContent = "";

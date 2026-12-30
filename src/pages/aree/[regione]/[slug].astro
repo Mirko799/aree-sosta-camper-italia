@@ -28,11 +28,11 @@ const json = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type":
-        a.categoria === "parcheggio-sicuro" ? "ParkingFacility" : "Campground",
+      "@type": a.categoria.startsWith("parcheggio")
+        ? "ParkingFacility"
+        : "Campground",
       name: a.nome,
-      description:
-        (a.demo ? "Esempio dimostrativo. " : "") + a.descrizione_breve,
+      description: a.descrizione_breve,
       url: new URL(Astro.url.pathname, Astro.site),
       address: {
         "@type": "PostalAddress",
@@ -41,8 +41,13 @@ const json = {
         addressRegion: a.regione,
         addressCountry: "IT",
       },
-      geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lng },
-      priceRange: a.prezzo_notte_medio,
+      geo: a.last_verified
+        ? { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lng }
+        : undefined,
+      priceRange:
+        a.prezzo_notte_medio === "Da verificare"
+          ? undefined
+          : a.prezzo_notte_medio,
     },
     {
       "@type": "BreadcrumbList",
@@ -55,9 +60,11 @@ const json = {
     },
   ],
 };
-const date = new Date(a.last_verified)
-  .toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" })
-  .replace(/[a-z]/, (c) => c.toUpperCase());
+const date =
+  a.last_verified &&
+  new Date(a.last_verified)
+    .toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "UTC" })
+    .replace(/[a-z]/, (c) => c.toUpperCase());
 const services = [
   ["Acqua pulita", GlassWater, a.servizi.acqua],
   ["Acque grigie", Funnel, a.servizi.acque_grigie],
@@ -78,17 +85,18 @@ const services = [
     <a href="/">Italia</a> / <a href={region}>{a.regione}</a> /{" "}
     {categories[a.categoria]}
     <h1 class="my-4">{a.nome}</h1>
-    {a.demo && (
+    {date ? (
+      <b class="bg-green-100 rounded-full px-3 text-sm">
+        Verificato il: {date}
+      </b>
+    ) : (
       <p class="bg-amber-100 p-3 rounded-xl">
-        Scheda dimostrativa. Data, servizi e coordinate sono di esempio. Non
-        usare per pianificare la sosta.
+        Scheda da verificare. Posizione indicativa e immagine illustrativa.
+        Conferma accesso camper, pernottamento e servizi prima di partire.
       </p>
     )}
-    <b class="inline-block bg-green-100 rounded-full px-3 text-sm">
-      {a.demo ? "Esempio · " : ""}Verificato il: {date}
-    </b>
     <p>
-      {a.indirizzo} ({a.provincia}) · {a.regione}
+      {a.indirizzo}, {a.comune} ({a.provincia}) · {a.regione}
     </p>
     <img
       class="rounded-2xl w-full aspect-[2.24] object-cover"
@@ -102,27 +110,33 @@ const services = [
         target="_blank"
         rel="noopener noreferrer"
         href={
-          "https://www.google.com/maps/dir/?api=1&destination=" +
-          a.lat +
-          "," +
-          a.lng
+          date
+            ? "https://www.google.com/maps/dir/?api=1&destination=" +
+              a.lat +
+              "," +
+              a.lng
+            : "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent([a.nome, a.comune, "Italia"].join(", "))
         }
       >
-        {" "}
         <Navigation />
-        Avvia navigazione su Google Maps
+        {date ? "Avvia navigazione su Google Maps" : "Cerca su Google Maps"}
       </a>
     </div>
     <h2>Informazioni sulla sosta</h2>
     <div class="box">
-      Apertura {a.apertura.tipo} ·{" "}
-      {a.apertura.invernale ? "Anche in inverno" : "Chiusa in inverno"}
+      Apertura {a.apertura.tipo ?? "da verificare"} ·{" "}
+      {a.apertura.invernale === null
+        ? "Inverno da verificare"
+        : a.apertura.invernale
+          ? "Anche in inverno"
+          : "Chiusa in inverno"}
       <br />
       {a.apertura.note}
       <br />
       Prezzo medio per notte <b>{a.prezzo_notte_medio}</b>
       <br />
-      Fondo <b>{a.servizi.fondo}</b>
+      Fondo <b>{a.servizi.fondo ?? "Da verificare"}</b>
     </div>
     <h2>Servizi</h2>
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -131,7 +145,7 @@ const services = [
           <Icon />
           <b>{label}</b>
           <br />
-          {state === undefined
+          {state == null
             ? "Da verificare"
             : state
               ? "Disponibile"

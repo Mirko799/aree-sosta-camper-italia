@@ -13,6 +13,9 @@ import {
   ArrowUpDown,
   ArrowUpRight,
   SlidersHorizontal,
+  Tent,
+  CarFront,
+  Caravan,
 } from "@lucide/astro";
 interface Props {
   region?: string;
@@ -24,6 +27,9 @@ const filters = [
   { name: "Elettricità", Icon: Zap },
   { name: "Carico/Scarico", Icon: Droplets },
   { name: "Gratuita", Icon: Coins },
+  { name: "Campeggi", Icon: Tent },
+  { name: "Parcheggi", Icon: CarFront },
+  { name: "Aree camper", Icon: Caravan },
 ];
 const pdf = "";
 ---
@@ -33,9 +39,9 @@ const pdf = "";
     "Aree sosta camper e van in " + (region || "Italia") + " | SostaAlpina"
   }
   description={
-    "Cerca aree sosta camper e parcheggi sicuri per van in " +
+    "Cerca aree sosta camper e parcheggi per van in " +
     (region || "Italia") +
-    ". Confronta prezzi, servizi e aperture tra borghi e montagne."
+    ". Esplora campeggi e parcheggi tra borghi e montagne."
   }
 >
   <section class="hero">
@@ -56,7 +62,7 @@ const pdf = "";
         )}
       </h1>
       <p class="mt-4 mb-6 font-medium sm:text-lg">
-        Aree sosta camper e parcheggi sicuri per van in {region || "Italia"}.
+        Aree sosta camper e parcheggi per van in {region || "Italia"}.
       </p>
       <label class="flex items-center gap-3 bg-white px-5 rounded-xl shadow-md max-w-lg text-slate-500">
         <Search />
@@ -101,8 +107,10 @@ const pdf = "";
         <label class="flex items-center gap-2 text-sm font-bold">
           <ArrowUpDown size={16} />
           <select aria-label="Ordina per" id="order">
-            <option value="default">Consigliate</option>
-            <option value="price">Prezzo crescente</option>
+            <option value="default">In elenco</option>
+            {list.some((a) => a.prezzo_notte_medio !== "Da verificare") && (
+              <option value="price">Prezzo crescente</option>
+            )}
             <option value="name">Nome A-Z</option>
             <option value="distance">Distanza</option>
           </select>
@@ -110,7 +118,7 @@ const pdf = "";
       </div>
       <p id="count" aria-live="polite" class="mb-4 text-sm text-slate-600"></p>
       <div
-        data-demo={list.some((a) => a.demo) ? "yes" : "no"}
+        data-pending={list.some((a) => !a.last_verified) ? "yes" : "no"}
         id="grid"
         class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
@@ -118,16 +126,23 @@ const pdf = "";
           <div
             class="relative"
             data-card
-            data-text={[a.nome, a.comune, a.regione].join(" ")}
+            data-text={[a.nome, a.indirizzo, a.comune, a.regione].join(" ")}
             data-lat={a.lat}
             data-lng={a.lng}
             data-id={a.id}
-            data-price={parseFloat(a.prezzo_notte_medio) || 0}
+            data-price={
+              a.prezzo_notte_medio === "Gratuito"
+                ? 0
+                : parseFloat(a.prezzo_notte_medio) || Infinity
+            }
             data-flags={[
               a.apertura.invernale,
               a.servizi.elettricita,
               a.servizi.acque_grigie && a.servizi.acque_nere && a.servizi.acqua,
               a.prezzo_notte_medio === "Gratuito",
+              a.categoria === "campeggio",
+              a.categoria === "parcheggio",
+              a.categoria === "area-sosta",
             ]
               .map((v) => (v ? "1" : "0"))
               .join("")}
@@ -156,7 +171,9 @@ const pdf = "";
                   {a.servizi.elettricita && <Zap size={18} />}
                   {a.servizi.acqua && <Droplets size={18} />}
                   <b class="ml-auto">{a.prezzo_notte_medio}</b>
-                  <small>/ notte</small>
+                  {a.prezzo_notte_medio !== "Da verificare" && (
+                    <small>/ notte</small>
+                  )}
                 </div>
                 <strong class="km"></strong>
               </div>
