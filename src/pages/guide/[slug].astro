@@ -1,4 +1,6 @@
 ---
+import Cover from "../../components/Cover.astro";
+import { coverImage } from "../../webp";
 import GuideFooter from "../../components/GuideFooter.astro";
 import Layout from "../../Layout.astro";
 import { getCollection, render } from "astro:content";
@@ -10,9 +12,14 @@ export async function getStaticPaths() {
 }
 const { g } = Astro.props;
 const { Content, headings } = await render(g);
+const image = await coverImage(
+  g.data.image ?? `/images/guide/${g.id}.webp`,
+  g.data.imageAlt ?? g.data.title,
+);
 ---
 
 <Layout
+  image={image}
   ogType="article"
   title={g.data.title}
   description={g.data.description}
@@ -29,15 +36,9 @@ const { Content, headings } = await render(g);
   <article>
     <a href="/guide/">← Guide</a>
     <h1 class="my-6">{g.data.title}</h1>
+    <Cover image={image} />
     {g.data.featured && (
       <>
-        <img
-          class="w-full rounded-2xl"
-          src="/5.webp"
-          width="762"
-          height="333"
-          alt="Camper in un paesaggio alpino innevato"
-        />
         <div class="box my-6">
           <strong>Vai alla zona che ti interessa</strong>
           <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-2">

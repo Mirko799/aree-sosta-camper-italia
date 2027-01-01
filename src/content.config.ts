@@ -8,6 +8,8 @@ export const collections = {
       title: z.string(),
       description: z.string(),
       dateModified: z.iso.date().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
       featured: z.boolean().default(false),
     }),
   }),

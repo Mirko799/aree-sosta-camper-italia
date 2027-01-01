@@ -41,6 +41,8 @@ export const schema = z.object({
   last_verified: z.iso.date().nullable(),
   descrizione_breve: s,
 
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
   foto: s.optional(),
 });
 export type Area = z.infer<typeof schema>;

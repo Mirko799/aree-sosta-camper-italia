@@ -1,4 +1,6 @@
 ---
+import Cover from "../../components/Cover.astro";
+import { coverImage } from "../../webp";
 import Layout from "../../Layout.astro";
 import GuideFooter from "../../components/GuideFooter.astro";
 import { freeGuide } from "../../freeGuide";
@@ -13,9 +15,11 @@ const stops = areas
       (free.test(a.prezzo_notte_medio) || free.test(a.apertura.note)),
   )
   .sort((a, b) => a.comune.localeCompare(b.comune, "it"));
+const image = await coverImage(freeGuide.data.image, freeGuide.data.imageAlt);
 ---
 
 <Layout
+  image={image}
   title={title}
   description={description}
   ogType="article"
@@ -32,6 +36,7 @@ const stops = areas
   <article>
     <a href="/guide/">← Guide</a>
     <h1 class="my-6">{title}</h1>
+    <Cover image={image} />
     <p>
       Prima di scegliere dove dormire, controlla due cose separate. Quanto costa
       lasciare il camper? Puoi restare fino al mattino?{" "}

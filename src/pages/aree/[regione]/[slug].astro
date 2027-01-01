@@ -1,4 +1,6 @@
 ---
+import Cover from "../../../components/Cover.astro";
+import { coverImage } from "../../../webp";
 import { distanceKm } from "../../../distance";
 import Layout from "../../../Layout.astro";
 import { areas, slug, categories } from "../../../types/area";
@@ -85,9 +87,14 @@ const services = [
   ["Bagni", Toilet, a.servizi.bagni],
   ["Illuminazione", Lightbulb, a.servizi.illuminazione],
 ] as const;
+const image = await coverImage(
+  a.image ?? `/images/aree/${a.slug}.webp`,
+  a.imageAlt ?? `${a.nome} a ${a.comune}, ${a.regione}`,
+);
 ---
 
 <Layout
+  image={image}
   title={a.nome + " a " + a.comune + " | SostaAlpina"}
   description={a.descrizione_breve}
   json={json}
@@ -119,11 +126,7 @@ const services = [
       {a.apertura.note && <div class="mt-2">{a.apertura.note}</div>}
       <div class="mt-2">{a.descrizione_breve}</div>
     </aside>
-    <img
-      class="rounded-2xl w-full aspect-[2.24] object-cover"
-      src={a.foto || "/alpi.webp"}
-      alt=""
-    />
+    <Cover image={image} />
     <div class="actions mt-5" role="group" aria-label="Azioni GPS">
       <a
         class="cta"

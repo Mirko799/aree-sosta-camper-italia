@@ -1,0 +1,56 @@
+---
+import Layout from "../Layout.astro";
+import { areas } from "../types/area";
+---
+
+<Layout
+  title="Collabora con SostaAlpina | Segnalazioni, Comuni e gestori"
+  description="Segnala variazioni di prezzo, chiusure e divieti nelle aree camper. Scopri quali dati e foto possono fornire Comuni, Pro Loco e gestori."
+>
+  <article>
+    <h1>Collabora con SostaAlpina</h1>
+    <p>
+      Un cartello nuovo o una colonnina fuori servizio possono cambiare i piani
+      di chi arriva in camper. Aiutaci a tenere aggiornate le {areas.length}{" "}
+      schede della directory.
+    </p>
+    <aside class="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4">
+      Attiveremo il modulo diretto con il dominio definitivo. Nel frattempo puoi
+      preparare queste informazioni.
+    </aside>
+    <h2 id="segnala">Segnala un aggiornamento</h2>
+    <ol class="list-decimal space-y-3 pl-5">
+      <li>
+        Cerca la sosta nella <a href="/#aree">directory</a> e annota il link
+        della scheda, il nome e il comune.
+      </li>
+      <li>
+        Indica la data della visita e cosa è cambiato. Per una chiusura o un
+        divieto, specifica giorni e orari. Per un nuovo prezzo, indica se vale
+        per ora, giorno o notte.
+      </li>
+      <li>
+        Se hai trovato un errore, riporta il dato corretto e, se possibile, il
+        link all’avviso ufficiale o una foto del cartello senza volti né targhe
+        leggibili.
+      </li>
+    </ol>
+    <h2>Per Comuni, Pro Loco e Gestori</h2>
+    <p>
+      Chi rappresenta un ente locale o gestisce un’area sosta o un campeggio
+      potrà inviare gli orari aggiornati, le tariffe stagionali e le date di
+      apertura invernale. Indicate anche quali servizi rimangono attivi con il
+      gelo e se è consentito pernottare.
+    </p>
+    <p>
+      Per le foto ufficiali indicate autore, licenza d’uso e crediti richiesti.
+      Inviate solo immagini che siete autorizzati a concedere per la
+      pubblicazione su SostaAlpina.
+    </p>
+    <p>
+      Questi materiali ci aiuteranno a mantenere le schede verificate e
+      aggiornate. Le eventuali schede in evidenza saranno riconoscibili e
+      seguiranno gli stessi <a href="/chi-siamo/">criteri di verifica</a>.
+    </p>
+  </article>
+</Layout>
