@@ -64,3 +64,16 @@ export const categories = {
   "parcheggio-sicuro": "Parcheggio sicuro",
   agricampeggio: "Agricampeggio",
 };
+
+export function verificationSummary(list: Area[]) {
+  const dates = list
+    .flatMap((a) => (a.last_verified ? [a.last_verified] : []))
+    .sort();
+  return {
+    count:
+      dates.length === 1
+        ? "1 area verificata"
+        : dates.length + " aree verificate",
+    latest: dates.at(-1),
+  };
+}

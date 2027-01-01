@@ -1,0 +1,38 @@
+---
+import Layout from "../../Layout.astro";
+import { areas, regions, slug, verificationSummary } from "../../types/area";
+import { ArrowRight } from "@lucide/astro";
+---
+
+<Layout
+  title="Aree sosta camper per regione in Italia | SostaAlpina"
+  description="Scegli una regione e confronta aree camper, parcheggi e campeggi di montagna per servizi, tariffe e apertura invernale."
+>
+  <section class="wrap pt-8">
+    <h1>Aree sosta camper per regione</h1>
+    <p class="mt-4 mb-8 text-slate-600">
+      Scegli una regione per confrontare servizi, tariffe e aperture invernali.
+    </p>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {regions.map((region) => {
+        const list = areas.filter((a) => a.regione === region);
+        return (
+          <li>
+            <a
+              class="box flex h-full gap-4 items-center justify-between hover:shadow-md"
+              href={"/regioni/" + slug(region) + "/"}
+            >
+              <div>
+                <h2 class="!text-xl">{region}</h2>
+                <span class="mt-2 inline-block text-sm text-slate-600">
+                  {verificationSummary(list).count}
+                </span>
+              </div>
+              <ArrowRight class="shrink-0" size={20} />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Layout>
