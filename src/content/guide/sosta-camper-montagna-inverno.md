@@ -1,6 +1,8 @@
 ---
 title: "Dove sostare in camper in montagna d'inverno: aree e parcheggi verificati"
 description: "Trova aree sosta e parcheggi verificati per camper in Veneto, Trentino-Alto Adige, Lombardia, Piemonte, Valle d'Aosta, Friuli e Abruzzo."
+image: /images/guide/sosta-inverno.webp
+imageAlt: "Camper in sosta tra abeti e tavoli da picnic innevati, con le montagne sullo sfondo"
 featured: true
 dateModified: "2026-12-30"
 ---

@@ -1,9 +1,17 @@
 ---
+import { webp } from "../../webp";
 import Layout from "../../Layout.astro";
 import { getCollection } from "astro:content";
 import { freeGuide } from "../../freeGuide";
-const guides = [freeGuide, ...(await getCollection("guide"))].sort(
+const entries = [freeGuide, ...(await getCollection("guide"))].sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured),
+);
+const guides = await Promise.all(
+  entries.map(async ({ id, data }) => ({
+    id,
+    data,
+    cover: await webp(data.image ?? `/images/guide/${id}.webp`),
+  })),
 );
 ---
 
@@ -14,19 +22,29 @@ const guides = [freeGuide, ...(await getCollection("guide"))].sort(
   <article>
     <h1>Guide per camper e van</h1>
     <div class="mt-8 grid gap-6">
-      {guides.map(({ id, data }) => (
+      {guides.map(({ id, data, cover }) => (
         <a
           href={"/guide/" + id + "/"}
           class="box block !no-underline hover:shadow-md"
         >
-          {data.featured && (
+          {cover ? (
             <img
+              {...cover}
               class="mb-5 w-full rounded-xl"
-              src={id === freeGuide.id ? "/0.webp" : "/5.webp"}
-              width="762"
-              height="333"
+              loading="lazy"
+              decoding="async"
               alt=""
             />
+          ) : (
+            data.featured && (
+              <img
+                class="mb-5 w-full rounded-xl"
+                src={id === freeGuide.id ? "/0.webp" : "/5.webp"}
+                width="762"
+                height="333"
+                alt=""
+              />
+            )
           )}
           <span class="text-xs font-bold uppercase tracking-widest">
             {id === freeGuide.id
