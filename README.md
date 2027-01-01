@@ -4,7 +4,7 @@ Directory statica italiana in Astro, TypeScript e Tailwind CSS. Usa Node 24 e np
 
 - Installa con `npm ci`, avvia con `npm run dev`.
 - Verifica con `npm run check` e `npm run build`. Per provare dist usa `npm run preview`.
-- Su GitHub pubblica il ramo del progetto. Su Vercel importa il repository con preset Astro, radice del repository, build `npm run build`, output `dist`. Non servono chiavi. Per il dominio definitivo imposta `SITE_URL` su Vercel con l’URL completo HTTPS e ripeti la build. Canonical, Open Graph, sitemap e robots.txt usano lo stesso valore.
+- Su GitHub pubblica il ramo del progetto. Su Vercel importa il repository con preset Astro, radice del repository, build `npm run build`, output `dist`. Non servono chiavi. Il dominio predefinito è `https://www.sostasicuracamper.it`. Se definita, la variabile `SITE_URL` ha la precedenza in fase di build. Canonical, Open Graph, sitemap e robots.txt usano lo stesso valore.
 
 ## Prima della pubblicazione
 
