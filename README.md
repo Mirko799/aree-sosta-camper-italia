@@ -14,7 +14,7 @@ Aggiungi guide Markdown in src/content/guide con title e description. Per attiva
 
 ## Checklist via email
 
-Senza configurazione il box apre direttamente la checklist. Per attivare il modulo imposta
+Dopo la validazione il box mostra subito PDF e HTML. Senza configurazione l’indirizzo resta nel browser e viene cancellato dal modulo. Per attivare anche l’invio email imposta
 `PUBLIC_NEWSLETTER_ENDPOINT` su Vercel e rigenera il sito. Usa un URL HTTPS pubblico
 per moduli, mai una chiave API. Il browser invia un POST multipart con il campo
 `email` e richiede JSON. Il servizio deve consentire CORS dal dominio del sito e
