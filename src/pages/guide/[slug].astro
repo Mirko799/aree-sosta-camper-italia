@@ -37,10 +37,10 @@ const image = await coverImage(
     <a href="/guide/">← Guide</a>
     <h1 class="my-6">{g.data.title}</h1>
     <Cover image={image} />
-    {g.data.featured && (
+    {headings.some((h) => h.depth === 2) && (
       <>
-        <div class="box my-6">
-          <strong>Vai alla zona che ti interessa</strong>
+        <div class="box my-6 !bg-[#F3F7F5] text-[#1B4D3E]">
+          <strong>In questa guida</strong>
           <ol class="mt-2 grid gap-2 text-sm sm:grid-cols-2">
             {headings
               .filter((h) => h.depth === 2)
@@ -57,3 +57,32 @@ const image = await coverImage(
     {g.data.featured && <GuideFooter />}
   </article>
 </Layout>
+
+<style>
+  article :global(h3) {
+    margin: 1.5rem 0 0.5rem;
+    color: #1b4d3e;
+    letter-spacing: -0.02em;
+  }
+  article :global(.contains-task-list) {
+    padding: 0;
+    list-style: none;
+  }
+  article :global(.task-list-item label) {
+    display: flex;
+    gap: 0.75rem;
+    margin-block: 0.5rem;
+    padding: 0.8rem;
+    background: #f3f7f5;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  article :global(.task-list-item input) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    accent-color: #1b4d3e;
+  }
+</style>

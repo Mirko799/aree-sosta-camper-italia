@@ -1,15 +1,37 @@
 ---
-title: "Dove sostare in camper in montagna d'inverno: aree e parcheggi verificati"
-description: "Trova aree sosta e parcheggi verificati per camper in Veneto, Trentino-Alto Adige, Lombardia, Piemonte, Valle d'Aosta, Friuli e Abruzzo."
+title: "Sosta camper in montagna d'inverno: guida pratica per evitare il gelo e scegliere aree aperte"
+description: "Prepara il camper per la neve, calcola la riserva di corrente e confronta le soste aperte in inverno con scarico e allaccio elettrico."
 image: /images/guide/sosta-inverno.webp
 imageAlt: "Camper in sosta tra abeti e tavoli da picnic innevati, con le montagne sullo sfondo"
 featured: true
-dateModified: "2026-12-30"
+dateModified: "2027-01-02"
 ---
 
 Se arrivi il venerdì sera, scegli prima dove dormire e poi dove lasciare il camper per sciare. **Un parcheggio aperto 24 ore può vietare la sosta notturna ai camper.** Controlla la segnaletica e le ordinanze del Comune anche quando la scheda riporta un’apertura annuale.
 
 Prima di salire, verifica neve e viabilità sull’ultimo tratto. Chiedi al gestore se libera le piazzole, quanta potenza offre la colonnina elettrica e se lo scarico delle acque resta accessibile sotto zero. Salva una seconda sosta a valle in caso di maltempo.
+
+## Come evitare il gelo negli impianti
+
+### Acqua pulita e scarico
+
+Fai il pieno di acqua potabile a valle se il gestore ha chiuso i rubinetti esterni. Dopo il carico svuota il tubo e riponilo al riparo dal gelo. Individua sul manuale la valvola antigelo del boiler e lascia libero il suo scarico. Se interviene, riscalda il vano secondo le istruzioni prima di riarmarla. **Non bloccarla in posizione chiusa.**
+
+Svuota le grigie e la cassetta negli scarichi dedicati prima della notte. Controlla se serbatoio e valvola esterna sono riscaldati. Se la valvola è già bloccata dal ghiaccio, evita di forzarla o scaldarla con una fiamma. Chiedi assistenza e usa i bagni della struttura finché lo scarico torna operativo.
+
+## Quanta corrente serve per una notte?
+
+### Con la colonnina
+
+A 230 V un allaccio da 6 A offre circa 1.380 W complessivi. Un bollitore da 1.500 W supera già il limite. Leggi la potenza sulle etichette e considera anche il caricabatterie di bordo. Usa un cavo da esterno adatto all’allaccio, completamente svolto e con connettori asciutti.
+
+### Senza allaccio
+
+Moltiplica la corrente media per le ore di utilizzo. Se la ventola della stufa assorbe in media 2 A per 10 ore, consuma 20 Ah. Aggiungi luci, pompa e frigorifero e confronta il totale con la capacità **utilizzabile al freddo** della batteria servizi. Tieni una riserva per il mattino e considera che un pannello coperto di neve può produrre pochissimo.
+
+### Prima di dormire
+
+Verifica la scorta di combustibile, prova il rilevatore di monossido di carbonio e libera dalla neve prese d’aria e terminale di scarico della stufa. Ripeti il controllo dopo una nevicata. Non usare fornelli per riscaldare la cellula. Se il riscaldamento è inaffidabile, spostati in una struttura riscaldata prima che cali la temperatura.
 
 ## Dolomiti e Trentino-Alto Adige
 
