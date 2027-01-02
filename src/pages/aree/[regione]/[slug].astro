@@ -5,6 +5,10 @@ import { distanceKm } from "../../../distance";
 import Layout from "../../../Layout.astro";
 import { areas, slug, categories } from "../../../types/area";
 import {
+  Snowflake,
+  Layers,
+  MapPin,
+  Caravan,
   Zap,
   Droplets,
   Toilet,
@@ -69,23 +73,34 @@ const json = {
 };
 const date = a.last_verified?.split("-").reverse().join("/");
 const others = areas.filter((area) => area.id !== a.id);
-const regional = others.filter((area) => area.regione === a.regione);
-const candidates = regional.length
-  ? regional
-  : others.filter((area) => area.apertura.invernale);
-const byDistance = candidates
+const related = others
   .map((area) => ({ area, km: distanceKm(a, area) }))
-  .sort((x, y) => x.km - y.km);
-const related = regional.length ? byDistance : byDistance.slice(0, 2);
+  .sort((x, y) =>
+    Number(y.area.regione === a.regione) - Number(x.area.regione === a.regione)
+    || x.km - y.km
+  )
+  .slice(0, 3);
+const winter = a.apertura.da_confermare || a.apertura.invernale === null
+  ? "Da verificare"
+  : a.apertura.invernale ? "Sì" : "No";
+const unknown = "Da verificare in loco";
+const details = [
+  ["Apertura invernale", Snowflake, winter],
+  ["Fondo", Layers, a.servizi.fondo ?? unknown],
+  ["Pendenza", Layers, a.pendenza ?? unknown],
+  ["Accesso e sbarre", Caravan, a.accesso ?? unknown],
+  ["Lunghezza consigliata", Caravan, a.lunghezza_consigliata ?? unknown],
+  ["Posizione", MapPin, a.posizione],
+] as const;
 const gps = [a.lat, a.lng];
 const services = [
-  ["Acqua pulita", GlassWater, a.servizi.acqua],
-  ["Acque grigie", Funnel, a.servizi.acque_grigie],
-  ["Acque nere", Droplets, a.servizi.acque_nere],
+  ["Carico acqua", GlassWater, a.servizi.acqua],
+  ["Scarico grigie", Funnel, a.servizi.acque_grigie],
+  ["Scarico nere", Droplets, a.servizi.acque_nere],
   ["Elettricità", Zap, a.servizi.elettricita],
   ["Docce", ShowerHead, a.servizi.docce],
   ["Bagni", Toilet, a.servizi.bagni],
-  ["Illuminazione", Lightbulb, a.servizi.illuminazione],
+  ["Illuminazione notturna", Lightbulb, a.servizi.illuminazione],
 ] as const;
 const image = await coverImage(
   a.image ?? `/images/aree/${a.slug}.webp`,
@@ -149,35 +164,29 @@ const image = await coverImage(
         />
       </label>
     </div>
-    <h2>Informazioni sulla sosta</h2>
-    <div class="box">
-      Apertura {a.apertura.tipo ?? "da verificare"} ·{" "}
-      {a.apertura.invernale === null
-        ? "Inverno da verificare"
-        : a.apertura.invernale
-          ? "Anche in inverno"
-          : "Chiusa in inverno"}
-      <br />
-      Prezzo medio per notte <b>{a.prezzo_notte_medio}</b>
-      <br />
-      Fondo <b>{a.servizi.fondo ?? "Da verificare"}</b>
-    </div>
-    <h2>Servizi</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      {services.map(([label, Icon, state]) => (
-        <div class:list={["box !p-4", !state && "text-slate-500"]}>
-          <Icon />
-          <b>{label}</b>
-          <br />
-          {state == null
-            ? "Da verificare"
-            : state
-              ? "Disponibile"
-              : "Non presente"}
-        </div>
-      ))}
-    </div>
-    <h2>Nei dintorni</h2>
+    <section class="mt-8 rounded-2xl border border-[#d6e5df] bg-[#F3F7F5] p-4 text-[#1B4D3E] sm:p-6" aria-labelledby="practical">
+      <h2 id="practical" class="!mt-0">Dettagli pratici per camperisti</h2>
+      <div class="my-4 text-sm">
+        Tariffa indicativa · <strong>{a.prezzo_notte_medio}</strong>
+        {a.apertura.tipo && !a.apertura.da_confermare && <div>Apertura {a.apertura.tipo}</div>}
+      </div>
+      <dl class="grid gap-2 sm:grid-cols-2">
+        {[...details, ...services].map(([label, Icon, value]) => value !== undefined && (
+          <div class="rounded-xl bg-white p-3 text-sm">
+            <dt class="flex items-center gap-2 font-bold">
+              <Icon size={18} class="shrink-0" /> {label}
+            </dt>
+            <dd class="mt-1 pl-[26px] text-slate-700">
+              {value === null ? unknown : typeof value === "boolean"
+                ? value ? "Disponibile" : "Non presente"
+                : value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <h2>Cosa vedere nei dintorni</h2>
+    <p>{a.dintorni}</p>
     <ul>
       {a.punti_interesse.map((p) => (
         <li>{p}</li>
@@ -190,10 +199,9 @@ const image = await coverImage(
     {related.length > 0 && (
       <section aria-labelledby="related">
         <h2 id="related">
-          {regional.length
-            ? "Altre aree nella stessa regione"
-            : "Aree più vicine aperte d’inverno"}
+          Altre aree sosta vicine o nella stessa regione
         </h2>
+        <a href={region}>Tutte le soste in {a.regione}</a>
         <p class="text-sm">
           Distanze in linea d’aria. In montagna il percorso su strada può essere
           molto più lungo.
@@ -204,7 +212,7 @@ const image = await coverImage(
               class="flex items-center gap-3 rounded-xl border border-black/10 bg-white p-4 !no-underline hover:border-emerald-700 focus-visible:outline-2"
               href={`/aree/${slug(area.regione)}/${area.slug}/`}
             >
-              <div class="grow">
+              <div class="min-w-0 grow [overflow-wrap:anywhere]">
                 <span class="text-xs font-bold text-emerald-800">
                   {categories[area.categoria]} ·{" "}
                   {km.toLocaleString("it-IT", { maximumFractionDigits: 1 })} km

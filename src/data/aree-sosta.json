@@ -32,7 +32,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Campeggio ampio e ordinato immerso nelle Dolomiti con colonnine elettriche, due blocchi servizi, bar, mini market e Wi-Fi gratuito.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "Segui la ciclabile delle Dolomiti verso Cortina. Calcola anche il ritorno e, con la neve, verifica quali tratti sono percorribili in bici.",
+    "posizione": "Cortina a 5 km in ciclabile"
   },
   {
     "id": "parcheggio-monte-agudo-auronzo-di-cadore",
@@ -68,7 +70,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio alla base della seggiovia del Monte Agudo e del Fun Bob Auronzo. Sosta semplice senza servizi camper.",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Dalla base del Monte Agudo raggiungi a piedi la seggiovia. In estate controlla gli orari del Fun Bob prima di salire.",
+    "posizione": "Alla base del Monte Agudo"
   },
   {
     "id": "area-camper-misurina-auronzo-di-cadore",
@@ -104,7 +108,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Area sosta strategica su sterrato vicino al Lago di Misurina e al bus per le Tre Cime. Carico/scarico presenti (ugello unico, zona soggetta ad allagamenti con pioggia). Molto affollata in alta stagione.",
-    "foto": "/2.webp"
+    "foto": "/2.webp",
+    "dintorni": "Passeggia lungo la riva del lago di Misurina e individua la fermata per le Tre Cime. Controlla la corsa di ritorno prima di partire per i sentieri.",
+    "posizione": "Vicino al lago di Misurina"
   },
   {
     "id": "parcheggio-funivie-alleghe-alleghe",
@@ -133,10 +139,16 @@
       "note": "Aperto 24 ore su 24, a servizio della funivia e degli impianti sciistici."
     },
     "prezzo_notte_medio": "~3 €/giorno (indicativo da recensioni, cassa automatica)",
-    "punti_interesse": ["Lago di Alleghe", "Piani di Pezzè"],
+    "punti_interesse": [
+      "Lago di Alleghe",
+      "Piani di Pezzè"
+    ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio con sbarra e cassa automatica comodissimo agli impianti Alleghe Funivie. Nelle vicinanze viene segnalato anche un ampio parcheggio gratuito.",
-    "foto": "/2.webp"
+    "foto": "/2.webp",
+    "dintorni": "Per una passeggiata in paese punta al lago di Alleghe. Se preferisci salire ai Piani di Pezzè, controlla l’ultima discesa della cabinovia.",
+    "posizione": "Accanto agli impianti di Alleghe",
+    "accesso": "Sbarra con cassa automatica"
   },
   {
     "id": "parcheggio-cabinovia-molino-falcade",
@@ -173,7 +185,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Comodo parcheggio alla partenza della cabinovia Molino a Falcade. Presenti servizi igienici nella zona impianti; sosta semplice senza carico/scarico camper.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "Raggiungi a piedi la cabinovia Molino–Le Buse. Alla partenza consulta la mappa dei sentieri aperti verso il Col Margherita.",
+    "posizione": "Alla partenza della cabinovia Molino"
   },
   {
     "id": "area-camper-sappada-sappada",
@@ -210,7 +224,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Dedica qualche ora alle case in legno delle borgate storiche.",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Esplora a piedi le borgate di Sappada con le loro case in legno. Per una seconda uscita cerca i sentieri lungo il Piave oppure, in inverno, i campetti di Nevelandia.",
+    "posizione": "Vicino ai campetti sci"
   },
   {
     "id": "parcheggio-stadio-del-ghiaccio-asiago",
@@ -247,7 +263,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Ampio parcheggio gratuito vicinissimo al centro di Asiago e allo stadio del ghiaccio. Ottima base, consigliato arrivare presto nei festivi.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Dal Pala Hodegart prosegui a piedi verso il centro di Asiago. Con i bambini puoi fare una pausa al Parco Millepini e cercare l’area giochi.",
+    "posizione": "Vicino al centro di Asiago"
   },
   {
     "id": "parcheggio-baranci-san-candido",
@@ -284,7 +302,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio alla base degli impianti del Monte Baranci a San Candido. Sosta semplice senza servizi camper.",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Abbina una passeggiata nel centro di San Candido a una salita al Monte Baranci. In estate verifica gli orari del Fun Bob per la discesa.",
+    "posizione": "Ai piedi degli impianti Baranci"
   },
   {
     "id": "camping-lago-di-dobbiaco-dobbiaco",
@@ -321,7 +341,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Campeggio panoramico fronte lago con servizi moderni e molto puliti, ristorante fronte lago, Wi-Fi e cani ammessi. Ottima base per le Dolomiti.",
-    "foto": "/2.webp"
+    "foto": "/2.webp",
+    "dintorni": "Parti dalla riva del lago di Dobbiaco per una passeggiata sul tratto aperto del lungolago. Se hai la bici, chiedi alla reception come imboccare la ciclabile.",
+    "posizione": "Fronte lago di Dobbiaco"
   },
   {
     "id": "parcheggio-funivie-riscone-brunico",
@@ -357,7 +379,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio comodissimo davanti agli impianti di risalita Plan de Corones. Attenzione: segnalato divieto ai camper per la sosta notturna; si riempie molto presto al mattino.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "A Riscone raggiungi a piedi la partenza degli impianti di Plan de Corones. Se hai prenotato una lezione, verifica il punto di ritrovo della scuola sci prima di salire.",
+    "posizione": "Davanti agli impianti di Plan de Corones"
   },
   {
     "id": "parcheggio-seceda-ortisei",
@@ -393,7 +417,10 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio multipiano coperto vicino alla funivia Seceda. Attenzione ai limiti di altezza per camper/van e alle tariffe giornaliere molto elevate (30 € max/giorno).",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Dal centro di Ortisei cerca le indicazioni per la passeggiata Trenker. Per un’uscita in quota raggiungi invece la vicina funivia del Seceda.",
+    "posizione": "Vicino alla funivia Seceda",
+    "accesso": "Multipiano coperto, verificare l’altezza massima"
   },
   {
     "id": "camping-marmolada-canazei",
@@ -430,7 +457,10 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Campeggio strutturato tutto in pianura con servizi igienici molto puliti e posizione strategica vicino agli impianti di risalita e al centro di Canazei.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "Lascia il camper in piazzola e visita a piedi il centro di Canazei. Per un giro in bici chiedi dove entrare sulla ciclabile di fondovalle.",
+    "posizione": "Vicino al centro e agli impianti",
+    "pendenza": "Pianeggiante"
   },
   {
     "id": "parcheggio-alpe-cermis-cavalese",
@@ -466,7 +496,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio alla partenza degli impianti dell'Alpe Cermis a Cavalese. Sosta semplice senza servizi camper.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Sali con gli impianti dell’Alpe Cermis e scegli un sentiero nel bosco in base alle condizioni del fondo. Prima di fermarti in rifugio verifica l’ultima corsa a valle.",
+    "posizione": "Alla partenza degli impianti Cermis"
   },
   {
     "id": "parcheggio-groste-madonna-di-campiglio-tre-ville",
@@ -502,7 +534,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Parcheggio strategico per gli impianti Grostè e Zaledria, in fase di rinnovamento. Si riempie già alle 9:00 del mattino nei periodi di alta affluenza.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Controlla sulla mappa se il tuo itinerario parte dal Grostè o da Zaledria. Segui i percorsi pedonali indicati per raggiungere la cabinovia giusta.",
+    "posizione": "Zona Grostè e Zaledria"
   },
   {
     "id": "camping-spiaggia-lago-di-molveno-molveno",
@@ -531,10 +565,16 @@
       "note": "Aperto anche in bassa stagione e in inverno con bagni riscaldati."
     },
     "prezzo_notte_medio": "Prezzo non indicato",
-    "punti_interesse": ["Lago di Molveno", "Spiaggia", "Centro di Molveno"],
+    "punti_interesse": [
+      "Lago di Molveno",
+      "Spiaggia",
+      "Centro di Molveno"
+    ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Campeggio direttamente sul Lago di Molveno con piazzole servite da acqua potabile ed elettricità, bagni riscaldati in inverno, market interno e accesso diretto alla spiaggia.",
-    "foto": "/2.webp"
+    "foto": "/2.webp",
+    "dintorni": "Dal campeggio accedi direttamente alla spiaggia del lago di Molveno. Per variare il percorso lascia la riva e prosegui a piedi verso il centro del paese.",
+    "posizione": "Accesso diretto alla spiaggia"
   },
   {
     "id": "area-camper-aosta-aosta",
@@ -560,13 +600,18 @@
     "apertura": {
       "tipo": "annuale",
       "invernale": true,
-      "note": "Google Maps segnala che il luogo potrebbe essere chiuso: verificare apertura prima della partenza."
+      "note": "Google Maps segnala che il luogo potrebbe essere chiuso: verificare apertura prima della partenza.",
+      "da_confermare": true
     },
     "prezzo_notte_medio": "A pagamento (verificare tariffa aggiornata)",
-    "punti_interesse": ["Centro storico di Aosta", "Mercatini di Natale"],
+    "punti_interesse": [
+      "Centro storico di Aosta",
+      "Mercatini di Natale"
+    ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Per visitare il centro romano lascia il mezzo fuori dalle vie a traffico limitato.",
-    "foto": "/3.webp"
+    "foto": "/3.webp",
+    "dintorni": "Visita a piedi il centro romano di Aosta seguendo le vie pedonali. Nel periodo natalizio consulta il calendario dei mercatini per includerli nel giro."
   },
   {
     "id": "area-camper-cogne-cogne",
@@ -602,7 +647,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Prima di spostare il camper verso Lillaz controlla le corse delle navette di valle.",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Usa l’ascensore per raggiungere il centro di Cogne e abbina una passeggiata lungo il torrente. Per Lillaz cerca la fermata della navetta per le frazioni.",
+    "posizione": "Centro raggiungibile in ascensore"
   },
   {
     "id": "camping-la-sorgente-courmayeur",
@@ -628,13 +675,19 @@
     "apertura": {
       "tipo": "annuale",
       "invernale": true,
-      "note": "Verificare apertura e tariffe stagionali sul sito ufficiale."
+      "note": "Verificare apertura e tariffe stagionali sul sito ufficiale.",
+      "da_confermare": true
     },
     "prezzo_notte_medio": "Da verificare in loco",
-    "punti_interesse": ["Val Veny", "Bosco del Peuterey", "Celtica"],
+    "punti_interesse": [
+      "Val Veny",
+      "Bosco del Peuterey",
+      "Celtica"
+    ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Consulta le disposizioni di accesso alla Val Veny prima della salita da Courmayeur.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "In Val Veny cerca i percorsi segnalati del bosco del Peuterey. Nei giorni di Celtica controlla gli accessi pedonali riservati alla manifestazione."
   },
   {
     "id": "area-camper-breuil-cervinia-valtournenche",
@@ -670,7 +723,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "A quota duemila controlla la situazione neve e la disponibilità di acqua anche in primavera.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Passeggia nel centro di Breuil-Cervinia con vista sul Cervino nelle giornate limpide. Per salire a Plan Maison verifica la partenza degli impianti dal paese.",
+    "posizione": "Zona Plan Maison, coordinate indicative"
   },
   {
     "id": "camping-margherita-gressoney-saint-jean",
@@ -699,10 +754,14 @@
       "note": "Disponibilità invernale confermata."
     },
     "prezzo_notte_medio": "Da verificare in loco",
-    "punti_interesse": ["Gressoney-Saint-Jean", "Impianti sciistici"],
+    "punti_interesse": [
+      "Gressoney-Saint-Jean",
+      "Impianti sciistici"
+    ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Per la visita al castello verifica gli ingressi disponibili prima di lasciare la piazzola.",
-    "foto": "/1.webp"
+    "foto": "/1.webp",
+    "dintorni": "Dedica una passeggiata al borgo di Gressoney-Saint-Jean. Se vuoi includere il castello, verifica il percorso pedonale e prenota la fascia di visita prima di partire."
   },
   {
     "id": "camping-palipert-livigno",
@@ -738,7 +797,8 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Da Palipert segui il fondovalle per raggiungere il paese senza attraversare la zona pedonale in camper.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "Da Palipert orientati lungo il fondovalle verso il centro di Livigno. Per il ritorno in bici controlla quali tratti sono aperti ai ciclisti nella stagione della visita."
   },
   {
     "id": "parcheggio-funivia-bormio-2000-bormio",
@@ -774,7 +834,8 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Verifica le chiusure dei piazzali nelle giornate di gara sulla pista Stelvio.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Scegli tra una passeggiata nel centro di Bormio e una salita in funivia a Bormio 2000. Nei giorni di gara segui le deviazioni pedonali attorno alla pista Stelvio."
   },
   {
     "id": "area-camper-campo-smith-bardonecchia",
@@ -810,7 +871,9 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Dal settore degli impianti puoi organizzare una passeggiata verso il nucleo storico.",
-    "foto": "/0.webp"
+    "foto": "/0.webp",
+    "dintorni": "Da Campo Smith cerca la segnaletica del sentiero Fontana Giolitti. Per una passeggiata in paese dirigiti invece verso il nucleo storico di Bardonecchia.",
+    "posizione": "Zona Campo Smith"
   },
   {
     "id": "parcheggio-castelluccio-di-norcia-norcia",
@@ -846,7 +909,8 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Durante la fioritura verifica con il Comune di Norcia divieti, prenotazioni e navette. Non sostare sui prati.",
-    "foto": "/4.webp"
+    "foto": "/4.webp",
+    "dintorni": "Osserva l’altopiano di Castelluccio dai percorsi autorizzati con vista sui Sibillini. Durante la fioritura resta sui sentieri per proteggere i campi coltivati."
   },
   {
     "id": "parcheggio-aremogna-roccaraso",
@@ -882,6 +946,8 @@
     ],
     "last_verified": "2026-12-30",
     "descrizione_breve": "Controlla le condizioni della strada da Roccaraso e gli orari di sgombero neve del piazzale.",
-    "foto": "/5.webp"
+    "foto": "/5.webp",
+    "dintorni": "Dal piazzale dell’Aremogna individua gli accessi pedonali agli impianti del Macchione. Per esplorare la Valle delle Gravare consulta la mappa dei percorsi aperti senza attraversare le piste.",
+    "posizione": "Presso gli impianti Aremogna"
   }
 ]
