@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Pre-Partenza: Camper e Van</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  :root { --verde: #1B4D3E; --chiaro: #F3F7F5; --testo: #1F2933; --linea: #CFDDD6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         font-size: 11pt; line-height: 1.36; color: var(--testo); background: #E3ECE7;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .foglio { width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 12mm; background: #fff;
+            display: flex; flex-direction: column; gap: 5mm; }
+  header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 6mm;
+           border-bottom: 0.7mm solid var(--verde); padding-bottom: 4.5mm; }
+  h1 { font-size: 20pt; line-height: 1.15; letter-spacing: -0.01em; color: var(--verde); }
+  header p { grid-column: 1 / -1; margin-top: 2mm; }
+  .badge { flex: none; background: var(--verde); color: #fff; font-size: 10pt; font-weight: 600;
+           padding: 1.6mm 4mm; border-radius: 10mm; white-space: nowrap; }
+  .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { background: var(--chiaro); border: 0.3mm solid var(--linea); border-radius: 3mm; padding: 4.5mm;
+          break-inside: avoid; page-break-inside: avoid; }
+  h2 { display: flex; align-items: center; gap: 2.5mm; font-size: 13pt; line-height: 1.2; color: var(--verde); margin-bottom: 3.5mm; }
+  h2 i { flex: none; width: 7mm; height: 7mm; border-radius: 50%; background: var(--verde); color: #fff;
+         font-style: normal; font-size: 11pt; display: grid; place-items: center; }
+  h2 .t span { font-weight: 500; }
+  ul, ol { list-style: none; }
+  li + li { margin-top: 2.2mm; }
+  .due { font-size: 12pt; gap: 8mm; }
+  .due li + li { margin-top: 3.6mm; }
+  .due .finale { padding: 8mm; }
+  label { display: flex; gap: 3mm; align-items: flex-start; cursor: pointer; }
+  input { appearance: none; -webkit-appearance: none; flex: none; width: 4.6mm; height: 4.6mm; margin-top: 0.3mm;
+          border: 0.45mm solid var(--verde); border-radius: 0.6mm; background: #fff; cursor: pointer; }
+  input:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+  @media screen {
+    input:checked { background: var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center/100% no-repeat; }
+  }
+  .finale { background: var(--verde); color: #fff; border-radius: 3mm; padding: 6mm; break-inside: avoid; page-break-inside: avoid; }
+  .finale h2 { color: #fff; font-size: 14pt; margin-bottom: 4mm; }
+  .finale li { display: flex; gap: 3.5mm; align-items: flex-start; }
+  .finale li i { flex: none; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: #fff; color: var(--verde);
+                 font-style: normal; font-weight: 700; font-size: 10.5pt; display: grid; place-items: center; }
+  footer { margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid var(--linea); text-align: center; font-size: 9pt; color: #4A5A55; }
+  footer b { color: var(--verde); }
+
+  /* Telefono */
+  @media screen and (max-width: 820px) {
+    body { background: #fff; font-size: 16px; line-height: 1.45; }
+    .foglio { width: auto; min-height: 0; margin: 0; padding: 18px 16px; gap: 16px; }
+    .foglio:first-of-type { padding-bottom: 0; }
+    .foglio:first-of-type footer { display: none; }
+    header { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 16px; }
+    header p { margin: 0; } .badge { order: -1; }
+    .due { font-size: 16px; } .due .finale { padding: 16px; }
+    h1 { font-size: 27px; } h2, .finale h2 { font-size: 19px; }
+    .badge { font-size: 14px; }
+    .griglia { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .card, .finale { padding: 16px; }
+    input { width: 22px; height: 22px; margin-top: 1px; }
+    li + li, .due li + li { margin-top: 14px; }
+    footer { font-size: 14px; padding-bottom: 8px; }
+  }
+
+  /* Stampa: i margini li mette @page, le caselle escono sempre vuote */
+  @media print {
+    body { background: #fff; }
+    .foglio { width: auto; min-height: 0; height: 271mm; margin: 0; padding: 0 0.5mm; }
+    .foglio + .foglio { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="foglio">
+  <header>
+    <h1>Checklist Pre-Partenza: Camper e Van</h1>
+    <span class="badge">sostasicuracamper.it</span>
+    <p>Da stampare o salvare sul telefono per averla sempre pronta, anche senza campo</p>
+  </header>
+  <div class="griglia">
+    <section class="card">
+      <h2><i>1</i><span class="t">Documenti e Obblighi</span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Patente di guida, libretto di circolazione e certificato di assicurazione</b> (in corso di validità).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Carta d'identità / passaporto</b> di tutti i passeggeri e <b>tessera sanitaria</b>.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Numero dell'assistenza stradale</b> (verificare copertura per peso e lunghezza del camper).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Contanti di emergenza</b> (monete utili per colonnine acqua/corrente e parcometri) e <b>carte di pagamento</b>.</span></label></li>
+        <li><label><input type="checkbox"><span>Eventuale <b>bollino/vignetta autostradale</b> se si va all'estero (Austria, Svizzera, Slovenia).</span></label></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2><i>2</i><span class="t">Sicurezza e Assetto Stradale</span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Pressione pneumatici</b> controllata (inclusa ruota di scorta o kit riparazione).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Catene da neve a bordo</b> (obbligatorie dal 15 novembre al 15 aprile) o <b>pneumatici invernali</b>.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Triangolo, giubbotti catarifrangenti, kit pronto soccorso</b> ed <b>estintore</b> carico.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Cunei livellatori</b> e tappetini/tavole per fango o neve.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Giro esterno prima di partire:</b> oblò chiusi, antenna abbassata, gradino rientrato, cavi scollegati, sportelli chiusi a chiave.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Giro interno:</b> frigorifero su 12V o spento, armadietti e cassetti bloccati, oggetti fragili riposti, finestra del bagno chiusa.</span></label></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2><i>3</i><span class="t">Impianto Idrico e Scarichi</span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Serbatoio acque chiare</b> riempito in base ai giorni di autonomia.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Serbatoio acque grigie</b> svuotato prima della partenza.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Cassetta WC</b> pulita, svuotata e caricata con prodotto disgregante (meglio se ecologico).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Tubo dell'acqua</b> con raccordi universali (da ½", ¾" e 1") e imbuto o tanica di emergenza.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Guanti monouso</b> dedicati solo allo scarico.</span></label></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2><i>4</i><span class="t">Energia e Gas</span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Batteria servizi e batteria motore</b> cariche al 100%.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Cavo elettrico</b> per allaccio 220V (15-25 m) + adattatore CEE blu (industriale) e Schuko.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Bombole del gas</b> controllate e <b>rubinetto di sicurezza chiuso in marcia</b> (salvo impianto Crash Sensor).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Torcia frontale, power bank</b> carico e <b>cavi di ricarica</b> 12V/USB.</span></label></li>
+      </ul>
+    </section>
+  </div>
+  <footer>Trovi guide aggiornate, aree sosta verificate e itinerari sicuri su <b>sostasicuracamper.it</b></footer>
+</div>
+<div class="foglio due">
+  <div class="griglia">
+    <section class="card">
+      <h2><i>5</i><span class="t">Extra Fondamentali per l'Inverno <span>(Montagna e Gelo)</span></span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Valvola antigelo della stufa</b> controllata e riscaldamento acceso prima che scenda sotto i 4°C.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Due bombole di propano puro</b> (il butano non evapora più intorno a 0°C).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Liquido antigelo</b> nei serbatoi delle grigie (o secchio di raccolta con valvola aperta se in area attrezzata/campeggio).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Oscuranti termici esterni</b> per la cabina (evitano condensa e dispersione di calore).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Raschietto per il ghiaccio, spray deghiacciante</b> per serrature e piccola <b>pala da neve</b>.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Guanti caldi e impermeabili</b> solo per carico/scarico e cunei.</span></label></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2><i>6</i><span class="t">Cambusa e Comfort</span></h2>
+      <ul>
+        <li><label><input type="checkbox"><span><b>Coperte/sacchi a pelo</b> adeguati alla temperatura minima prevista.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Carta igienica</b> a rapido scioglimento.</span></label></li>
+        <li><label><input type="checkbox"><span><b>Scorta di acqua potabile</b> in bottiglia (1,5-2 litri a persona al giorno).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Cibo pronto di emergenza</b> (pasta, sugo, caffè, colazione per il primo giorno).</span></label></li>
+        <li><label><input type="checkbox"><span><b>Buste per rifiuti differenziati</b>, spugna e detersivo biodegradabile.</span></label></li>
+      </ul>
+    </section>
+  </div>
+  <section class="finale">
+    <h2>Prima di dormire in libera o in area sosta: controllo rapido</h2>
+    <ol>
+      <li><i>1</i><span><b>Verificare assenza di divieti comunali specifici</b> (sosta sì, campeggio no: niente tendalino, tavolini o finestre a compasso fuori sagoma).</span></li>
+      <li><i>2</i><span><b>Controllare la pendenza con i cunei</b> (camper in piano per il frigo).</span></li>
+      <li><i>3</i><span><b>In inverno, verificare di avere via d'uscita libera</b> in caso di nevicata notturna.</span></li>
+    </ol>
+  </section>
+  <footer>Trovi guide aggiornate, aree sosta verificate e itinerari sicuri su <b>sostasicuracamper.it</b></footer>
+</div>
+</body>
+</html>
