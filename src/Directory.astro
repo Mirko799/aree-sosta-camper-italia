@@ -53,7 +53,7 @@ const pdf = "";
       : "Cerca aree sosta camper e parcheggi per van in Italia. Esplora campeggi e parcheggi tra borghi e montagne."
   }
 >
-  <section class="hero">
+  <section class:list={["hero", !region && "home-hero"]}>
     <div class="wrap py-9 md:py-12">
       <h1>
         {region ? (
@@ -63,11 +63,7 @@ const pdf = "";
             in {region}
           </>
         ) : (
-          <>
-            Trova la tua sosta
-            <br />
-            tra borghi e montagne
-          </>
+          "Sosta sicura, zero pensieri: scopri l'Italia in camper"
         )}
       </h1>
       <p class="mt-4 mb-6 font-medium sm:text-lg">
@@ -85,7 +81,7 @@ const pdf = "";
             )}
           </>
         ) : (
-          "Aree sosta camper e parcheggi per van in Italia."
+          "Aree attrezzate, parcheggi per van e soste alpine in tutta Italia con acqua, corrente e apertura invernale."
         )}
       </p>
       <label class="flex items-center gap-3 bg-white px-5 rounded-xl shadow-md max-w-lg text-slate-500">
