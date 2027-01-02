@@ -949,5 +949,395 @@
     "foto": "/5.webp",
     "dintorni": "Dal piazzale dell’Aremogna individua gli accessi pedonali agli impianti del Macchione. Per esplorare la Valle delle Gravare consulta la mappa dei percorsi aperti senza attraversare le piste.",
     "posizione": "Presso gli impianti Aremogna"
+  },
+  {
+    "id": "area-camper-via-fersina-trento",
+    "slug": "area-camper-via-fersina-trento",
+    "nome": "Area camper Via Fersina",
+    "regione": "Trentino-Alto Adige",
+    "provincia": "TN",
+    "comune": "Trento",
+    "indirizzo": "Via Fersina",
+    "lat": 46.0487563,
+    "lng": 11.1209533,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": true,
+      "illuminazione": null,
+      "fondo": "asfalto"
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "21,20 € / 24 h",
+    "punti_interesse": [
+      "MUSE",
+      "Palazzo delle Albere"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "L’accesso è indicato dalle 7 alle 22. Prima dell’arrivo controlla gli orari con Trentino Mobilità.",
+    "dintorni": "Dedica la mattina al MUSE e prosegui a piedi verso Palazzo delle Albere. Per il ritorno cerca il percorso lungo l’Adige e verifica il raccordo con via Fersina.",
+    "posizione": "Zona sud di Trento",
+    "osm": "way/545094991",
+    "guida": "checklist"
+  },
+  {
+    "id": "area-camper-porta-palio-verona",
+    "slug": "area-camper-porta-palio-verona",
+    "nome": "Area camper Porta Palio",
+    "regione": "Veneto",
+    "provincia": "VR",
+    "comune": "Verona",
+    "indirizzo": "Zona Porta Palio",
+    "lat": 45.4338673,
+    "lng": 10.9783299,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": false,
+      "docce": null,
+      "bagni": null,
+      "illuminazione": null,
+      "fondo": "asfalto"
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Orario indicato 24 ore su 24. Conferma la disponibilità dei servizi in caso di gelo."
+    },
+    "prezzo_notte_medio": "10 € / 24 h",
+    "punti_interesse": [
+      "Castelvecchio",
+      "Ponte Scaligero"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "Sosta su asfalto senza allaccio alla corrente. Controlla la tariffa esposta prima di lasciare il mezzo.",
+    "dintorni": "Segui lo stradone Porta Palio verso Castelvecchio. Attraversa a piedi il Ponte Scaligero per osservare le mura del castello dalla riva opposta.",
+    "posizione": "Zona delle mura di Verona",
+    "osm": "way/293017883",
+    "guida": "inverno"
+  },
+  {
+    "id": "area-sosta-camper-monzambano",
+    "slug": "area-sosta-camper-monzambano",
+    "nome": "Area sosta camper Monzambano",
+    "regione": "Lombardia",
+    "provincia": "MN",
+    "comune": "Monzambano",
+    "indirizzo": "Via degli Alpini 9",
+    "lat": 45.3905134,
+    "lng": 10.692886,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": true,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Orario indicato 24 ore su 24. Conferma la disponibilità dei servizi in caso di gelo."
+    },
+    "prezzo_notte_medio": "15 € / 24 h",
+    "punti_interesse": [
+      "Castello di Monzambano",
+      "Ciclabile del Mincio"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "Sono indicati servizi igienici e corrente. Chiedi se il costo dell’allaccio è compreso nella sosta.",
+    "dintorni": "Sali a piedi verso il castello per osservare il borgo dall’alto. In bici cerca il raccordo per la ciclabile del Mincio e scegli la direzione di Borghetto per una gita lungo il fiume.",
+    "posizione": "Colline del Mincio",
+    "osm": "way/473424181",
+    "guida": "inverno"
+  },
+  {
+    "id": "area-sosta-camper-brescia",
+    "slug": "area-sosta-camper-brescia",
+    "nome": "Area sosta camper Brescia",
+    "regione": "Lombardia",
+    "provincia": "BS",
+    "comune": "Brescia",
+    "indirizzo": "Brescia",
+    "lat": 45.5168069,
+    "lng": 10.2346127,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": null,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": "annuale",
+      "invernale": true,
+      "note": "Orario indicato 24 ore su 24. Conferma la disponibilità dei servizi in caso di gelo."
+    },
+    "prezzo_notte_medio": "15 € / 24 h",
+    "punti_interesse": [
+      "Piazza della Loggia",
+      "Capitolium"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "Porta una carta di pagamento. La cartografia indica pagamenti elettronici e nessuna possibilità di pagare in contanti.",
+    "dintorni": "Per una giornata in città raggiungi il centro con i mezzi. Da Piazza della Loggia cammina fino a Piazza del Foro e al Capitolium lungo via dei Musei.",
+    "posizione": "Area urbana",
+    "osm": "relation/19583627",
+    "guida": "inverno"
+  },
+  {
+    "id": "area-attrezzata-il-serchio-lucca",
+    "slug": "area-attrezzata-il-serchio-lucca",
+    "nome": "Area attrezzata Il Serchio",
+    "regione": "Toscana",
+    "provincia": "LU",
+    "comune": "Lucca",
+    "indirizzo": "Via del Tiro a Segno 704",
+    "lat": 43.8506534,
+    "lng": 10.4862696,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "scarico": true,
+      "acque_grigie": true,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": true,
+      "bagni": true,
+      "illuminazione": true,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "30 € / 24 h",
+    "punti_interesse": [
+      "Parco fluviale del Serchio",
+      "Mura di Lucca"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "L’area dispone di docce e lavanderia. Verifica la potenza della colonnina prima di collegare più apparecchi.",
+    "dintorni": "Per un giro in bici cerca gli accessi al parco fluviale del Serchio. In centro percorri le mura alberate e scendi a piedi verso Piazza dell’Anfiteatro.",
+    "posizione": "Zona del fiume Serchio",
+    "osm": "way/641216970",
+    "guida": "checklist"
+  },
+  {
+    "id": "area-camper-all-antica-mattonata-assisi",
+    "slug": "area-camper-all-antica-mattonata-assisi",
+    "nome": "Area camper All’Antica Mattonata",
+    "regione": "Umbria",
+    "provincia": "PG",
+    "comune": "Assisi",
+    "indirizzo": "Via Francesca 2",
+    "lat": 43.0659118,
+    "lng": 12.5983408,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": null,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "A pagamento",
+    "punti_interesse": [
+      "Mattonata",
+      "Basilica di San Francesco"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "La disponibilità di posti è limitata. Contatta la struttura prima di arrivare con un mezzo lungo.",
+    "dintorni": "Segui il percorso pedonale della Mattonata verso Assisi. Per arrivare alla Basilica di San Francesco considera la salita finale e tieni tempo per rientrare con la luce.",
+    "posizione": "Tra Santa Maria degli Angeli e Assisi",
+    "osm": "way/686717426",
+    "guida": "checklist"
+  },
+  {
+    "id": "area-sosta-camper-parma",
+    "slug": "area-sosta-camper-parma",
+    "nome": "Area sosta camper Parma",
+    "regione": "Emilia-Romagna",
+    "provincia": "PR",
+    "comune": "Parma",
+    "indirizzo": "Largo 24 Agosto 1942, 21A",
+    "lat": 44.8090349,
+    "lng": 10.2842198,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": true,
+      "bagni": true,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "A pagamento",
+    "punti_interesse": [
+      "Parco Ducale",
+      "Palazzo della Pilotta"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "La mappa indica accesso dalle 7 alle 23 e permanenza massima di 72 ore. Controlla il regolamento all’ingresso.",
+    "dintorni": "Raggiungi il Parco Ducale per una passeggiata fra i viali. Attraversa il ponte Verdi verso la Pilotta e prosegui a piedi fino al Teatro Regio.",
+    "posizione": "Settore occidentale della città",
+    "osm": "way/1306628981",
+    "guida": "regole"
+  },
+  {
+    "id": "area-camper-vicopisano",
+    "slug": "area-camper-vicopisano",
+    "nome": "Area camper Vicopisano",
+    "regione": "Toscana",
+    "provincia": "PI",
+    "comune": "Vicopisano",
+    "indirizzo": "Piazza Comunardo Ferrucci",
+    "lat": 43.6901852,
+    "lng": 10.5831263,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": true,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": false,
+      "docce": false,
+      "bagni": false,
+      "illuminazione": true,
+      "fondo": "asfalto"
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "Gratuito",
+    "punti_interesse": [
+      "Rocca del Brunelleschi",
+      "Torre dell’Orologio"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "Piazzale illuminato senza corrente, docce o bagni. Verifica sul posto le condizioni di accesso al punto acqua.",
+    "dintorni": "Lascia il camper in piazza e percorri a piedi le vie del borgo verso la Torre dell’Orologio. Per entrare nella Rocca del Brunelleschi controlla il calendario delle visite guidate.",
+    "posizione": "Zona sportiva del borgo",
+    "osm": "way/1312473453",
+    "guida": "regole"
+  },
+  {
+    "id": "area-sosta-camper-saluzzo",
+    "slug": "area-sosta-camper-saluzzo",
+    "nome": "Area sosta camper Saluzzo",
+    "regione": "Piemonte",
+    "provincia": "CN",
+    "comune": "Saluzzo",
+    "indirizzo": "Via Matteo Olivero",
+    "lat": 44.6377957,
+    "lng": 7.4923716,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": null,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": null,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "Gratuito",
+    "punti_interesse": [
+      "Casa Cavassa",
+      "Castiglia"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "La sosta è indicata per un massimo di 72 ore. Controlla separatamente le condizioni di utilizzo della presa elettrica.",
+    "dintorni": "Risali a piedi le vie del centro storico verso Casa Cavassa e la Castiglia. Scegli scarpe adatte al selciato, soprattutto dopo la pioggia.",
+    "posizione": "Ai piedi del centro storico",
+    "osm": "way/895845596",
+    "guida": "regole"
+  },
+  {
+    "id": "area-camper-caio-mario-torino",
+    "slug": "area-camper-caio-mario-torino",
+    "nome": "Area camper Caio Mario",
+    "regione": "Piemonte",
+    "provincia": "TO",
+    "comune": "Torino",
+    "indirizzo": "Corso Giovanni Agnelli",
+    "lat": 45.0286379,
+    "lng": 7.6405374,
+    "categoria": "area-sosta",
+    "servizi": {
+      "acqua": null,
+      "scarico": true,
+      "acque_grigie": null,
+      "acque_nere": null,
+      "elettricita": true,
+      "docce": null,
+      "bagni": true,
+      "illuminazione": null,
+      "fondo": null
+    },
+    "apertura": {
+      "tipo": null,
+      "invernale": null,
+      "note": "Verifica l’apertura invernale prima di partire."
+    },
+    "prezzo_notte_medio": "18 € / 24 h",
+    "punti_interesse": [
+      "Lingotto",
+      "Museo Nazionale dell’Automobile"
+    ],
+    "last_verified": "2027-01-02",
+    "descrizione_breve": "Usa il settore riservato ai camper. I servizi igienici sono nel parcheggio e la corrente è indicata a pagamento.",
+    "dintorni": "Organizza il trasferimento con i mezzi verso il Lingotto. Da lì puoi proseguire a piedi verso il Museo Nazionale dell’Automobile e il lungo Po.",
+    "posizione": "Zona Mirafiori",
+    "osm": "node/4401669662",
+    "guida": "checklist"
   }
 ]

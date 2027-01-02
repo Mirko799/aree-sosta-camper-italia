@@ -1,6 +1,8 @@
 ---
 import "@fontsource-variable/manrope";
 import "./style.css";
+import { areas, verificationSummary } from "./types/area";
+const latest = verificationSummary(areas).latest;
 import { MountainSnow, BookOpen, Map, Heart } from "@lucide/astro";
 import { defaultImage, type Cover } from "./webp";
 interface Props {
@@ -103,8 +105,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
         </div>
       </div>
       <p class="mt-3 text-sm text-slate-600">
-        © 2026 · Dati verificati al{" "}
-        <time datetime="2026-12-30">30/12/2026</time>
+        © {new Date().getFullYear()} {latest && <>· Ultimo controllo del catalogo{" "}
+        <time datetime={latest}>{latest.split("-").reverse().join("/")}</time></>}
       </p>
     </footer>
   </body>

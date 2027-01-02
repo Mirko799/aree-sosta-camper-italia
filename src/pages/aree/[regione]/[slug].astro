@@ -95,6 +95,7 @@ const details = [
 const gps = [a.lat, a.lng];
 const services = [
   ["Carico acqua", GlassWater, a.servizi.acqua],
+  ["Punto di scarico", Funnel, a.servizi.scarico],
   ["Scarico grigie", Funnel, a.servizi.acque_grigie],
   ["Scarico nere", Droplets, a.servizi.acque_nere],
   ["Elettricità", Zap, a.servizi.elettricita],
@@ -120,7 +121,7 @@ const image = await coverImage(
     <h1 class="my-4">{a.nome}</h1>
     {date ? (
       <b class="inline-flex items-center gap-2 bg-green-100 rounded-full px-3 py-1 text-sm">
-        <BadgeCheck size={18} /> Dati verificati al {date}
+        <BadgeCheck size={18} /> {a.osm ? "Verifica cartografica del" : "Dati verificati al"} {date}
       </b>
     ) : (
       <p class="bg-amber-100 p-3 rounded-xl">
@@ -185,6 +186,15 @@ const image = await coverImage(
         ))}
       </dl>
     </section>
+    {a.osm && (
+      <p class="text-sm">
+        Fonte cartografica · <a href={"https://www.openstreetmap.org/" + a.osm}>© OpenStreetMap contributors</a>
+        {" "}(<a href="https://www.openstreetmap.org/copyright">ODbL</a>,
+        estratto <a href="https://github.com/GpxFeed/campgrounds">GpxFeed</a> del 01/12/2026).
+        Le coordinate indicano l’area e possono differire dall’ingresso.
+        Conferma tariffe, accesso e servizi con il gestore.
+      </p>
+    )}
     <h2>Cosa vedere nei dintorni</h2>
     <p>{a.dintorni}</p>
     <ul>

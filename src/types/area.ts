@@ -20,6 +20,7 @@ export const schema = z.object({
     "campeggio",
   ]),
   servizi: z.object({
+    scarico: b.optional(),
     acqua: b.optional(),
     acque_grigie: b,
     acque_nere: b,
@@ -38,6 +39,8 @@ export const schema = z.object({
     note: z.string(),
   }),
   prezzo_notte_medio: s,
+  osm: s.regex(/^(node|way|relation)\/\d+$/).optional(),
+  guida: z.enum(["inverno", "regole", "checklist"]).optional(),
   dintorni: s,
   posizione: s.optional(),
   accesso: s.optional(),

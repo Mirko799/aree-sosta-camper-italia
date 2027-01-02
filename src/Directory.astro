@@ -183,12 +183,12 @@ const pdf = "";
             data-price={
               a.prezzo_notte_medio === "Gratuito"
                 ? 0
-                : parseFloat(a.prezzo_notte_medio) || Infinity
+                : parseFloat(a.prezzo_notte_medio.replace(",", ".")) || Infinity
             }
             data-flags={[
               a.apertura.invernale,
               a.servizi.elettricita,
-              a.servizi.acque_grigie || a.servizi.acque_nere,
+              a.servizi.scarico || a.servizi.acque_grigie || a.servizi.acque_nere,
               /\bgratuit[oa]\b/i.test(
                 a.prezzo_notte_medio + " " + a.apertura.note,
               ),
@@ -223,7 +223,7 @@ const pdf = "";
                     a.apertura.invernale && "Aperta in inverno",
                     a.servizi.elettricita && "Elettricità",
                     a.servizi.acqua && "Acqua",
-                    (a.servizi.acque_grigie || a.servizi.acque_nere) &&
+                    (a.servizi.scarico || a.servizi.acque_grigie || a.servizi.acque_nere) &&
                       "Scarico",
                     a.servizi.docce && "Docce",
                     a.servizi.bagni && "Bagni",
