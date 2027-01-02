@@ -1,3 +1,8 @@
+---
+interface Props { showMaps?: boolean }
+const { showMaps = true } = Astro.props;
+---
+{showMaps && (
 <aside class="box mt-8 !bg-emerald-50">
   <h3>Vuoi ricevere gli itinerari invernali e la mappa offline?</h3>
   <p>
@@ -8,6 +13,7 @@
     Iscrizioni in arrivo
   </button>
 </aside>
+)}
 <aside class="mt-6 border-l-4 border-amber-400 pl-4 text-sm">
   <strong>Aiutaci a mantenere i dati aggiornati</strong>
   <p>

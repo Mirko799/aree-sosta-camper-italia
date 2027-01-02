@@ -1,4 +1,5 @@
 ---
+import ChecklistSignup from "./components/ChecklistSignup.astro";
 import Layout from "./Layout.astro";
 import {
   areas,
@@ -274,6 +275,7 @@ const pdf = "";
         </a>
       ))}
     </div>
+    {!region && <ChecklistSignup />}
     {pdf && (
       <a class="box block mt-8" href={pdf}>
         Itinerari Weekend &amp; Mappa Offline

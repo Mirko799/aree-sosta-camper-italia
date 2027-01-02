@@ -1,4 +1,5 @@
 ---
+newsletter: true
 title: "Sosta camper in montagna d'inverno: guida pratica per evitare il gelo e scegliere aree aperte"
 description: "Prepara il camper per la neve, calcola la riserva di corrente e confronta le soste aperte in inverno con scarico e allaccio elettrico."
 image: /images/guide/sosta-inverno.webp

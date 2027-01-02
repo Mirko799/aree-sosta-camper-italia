@@ -1,4 +1,5 @@
 ---
+newsletter: true
 title: "Sosta o campeggio? Regole, divieti e come dormire in camper o van in Italia senza rischiare multe"
 description: "Scopri cosa prevede l’art. 185 per le autocaravan e come gestire cunei, gradino, finestre e tendalino. Controlla i divieti prima di dormire."
 dateModified: "2027-01-02"

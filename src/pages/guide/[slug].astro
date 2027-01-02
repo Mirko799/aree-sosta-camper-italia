@@ -1,4 +1,5 @@
 ---
+import ChecklistSignup from "../../components/ChecklistSignup.astro";
 import { areas, slug } from "../../types/area";
 import Cover from "../../components/Cover.astro";
 import { coverImage } from "../../webp";
@@ -80,7 +81,8 @@ const image = await coverImage(
         </ul>
       </section>
     )}
-    {g.data.featured && <GuideFooter />}
+    {g.data.newsletter && <ChecklistSignup />}
+    {g.data.featured && <GuideFooter showMaps={!g.data.newsletter} />}
   </article>
 </Layout>
 

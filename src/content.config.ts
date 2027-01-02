@@ -10,6 +10,7 @@ export const collections = {
       dateModified: z.iso.date().optional(),
       image: z.string().optional(),
       imageAlt: z.string().optional(),
+      newsletter: z.boolean().default(false),
       featured: z.boolean().default(false),
     }),
   }),

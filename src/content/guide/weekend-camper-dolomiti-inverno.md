@@ -1,4 +1,5 @@
 ---
+newsletter: true
 title: "Weekend in camper sulle Dolomiti e in montagna: itinerario pratico e soste sicure"
 description: "Due o tre giorni tra il lago di Dobbiaco, San Candido e Cortina. Organizza arrivo, parcheggi e pernottamenti in camper con un piano per la neve."
 dateModified: "2027-01-02"

@@ -1,4 +1,5 @@
 ---
+import { endpoint } from "../newsletter";
 import Layout from "../Layout.astro";
 ---
 
@@ -10,9 +11,14 @@ import Layout from "../Layout.astro";
     <h1>Privacy</h1>
     <p>
       SostaAlpina è un sito statico. Puoi consultare le schede senza
-      registrarti. Non usiamo cookie di profilazione né pop-up pubblicitari. Il
-      modulo email e la raccolta di dati tramite moduli sono attualmente
-      disabilitati.
+      registrarti. Non usiamo cookie di profilazione né pop-up pubblicitari.
+    </p>
+    <h2>Checklist e aggiornamenti</h2>
+    <p>
+      {endpoint
+        ? `Se richiedi la checklist, il modulo invia il tuo indirizzo email a ${endpoint.hostname} per la consegna e per gli aggiornamenti su itinerari e soste. Puoi disiscriverti dal link nelle email.`
+        : "Il modulo email è disabilitato e non raccogliamo indirizzi email."}
+      Puoi sempre usare la checklist interattiva senza registrarti.
     </p>
     <h2>Preferiti e ricerche</h2>
     <p>

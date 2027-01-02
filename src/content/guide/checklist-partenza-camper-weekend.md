@@ -1,4 +1,5 @@
 ---
+newsletter: true
 title: "Checklist pre-partenza in camper e van: cosa controllare prima di ogni weekend"
 description: "Spunta dal telefono i controlli su acqua, batterie, pneumatici, cucina e documenti. Fai un ultimo giro del camper prima di partire."
 dateModified: "2027-01-02"
